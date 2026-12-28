@@ -1996,22 +1996,23 @@ local function __modImpl()return{'commands/antilag.luau','commands/body.luau',
 'ui/panelKit.luau','ui/panelPlacement.luau','ui/panelTitleBar.luau',
 'ui/placeWindowPrompt.luau','ui/popKit.luau','ui/promo.luau','ui/robloxUi.luau',
 'ui/selectDropdown.luau','ui/slider.luau','ui/styles.luau','ui/suggested.luau',
-'ui/tabDock.luau','ui/teamDropdown.luau','ui/themePresets.luau','ui/themes.luau'
-,'ui/themeScene.luau','ui/updateLog.luau','ui/widgets.luau','ui/windows.luau'}
-end function __DARKLUA_BUNDLE_MODULES.q():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.q if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.q=v end return v.c end end do local function
-__modImpl()return function()local http=game:GetService('HttpService')local FILE=
-'EzcoFamily/assistant.json'local PLUGINS='EzcoFamily/plugins'local MADE=
-'EzcoFamily/AI'local CHATS='EzcoFamily/assistant_chats.json'local PLACES={
-'ReplicatedStorage','ReplicatedFirst','Players','StarterPlayer','StarterGui',
-'StarterPack','Workspace','Lighting','Teams','SoundService'}local TABS={home=1,
-commands=2,players=3,music=4,scripts=5,settings=6,plus=7}local TAB_ICON={'home',
-'apps','people','note','code','settings','sparkle'}local PROVIDERS={openrouter={
-name='OpenRouter',url='https://openrouter.ai/api/v1',model='openrouter/free'},
-openai={name='OpenAI',url='https://api.openai.com/v1'},anthropic={name=
-'Anthropic',url='https://api.anthropic.com/v1',model='claude-opus-5-5'},custom={
-name='Custom'}}local GUARDED={['claude-opus-5-5']=true,['claude-opus-5']=true,[
+'ui/tabDock.luau','ui/targetClickMenu.luau','ui/teamDropdown.luau',
+'ui/themePresets.luau','ui/themes.luau','ui/themeScene.luau','ui/updateLog.luau'
+,'ui/widgets.luau','ui/windows.luau'}end function __DARKLUA_BUNDLE_MODULES.q():
+typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.q if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.q=v end return v.c end end do
+local function __modImpl()return function()local http=game:GetService(
+'HttpService')local FILE='EzcoFamily/assistant.json'local PLUGINS=
+'EzcoFamily/plugins'local MADE='EzcoFamily/AI'local CHATS=
+'EzcoFamily/assistant_chats.json'local PLACES={'ReplicatedStorage',
+'ReplicatedFirst','Players','StarterPlayer','StarterGui','StarterPack',
+'Workspace','Lighting','Teams','SoundService'}local TABS={home=1,commands=2,
+players=3,music=4,scripts=5,settings=6,plus=7}local TAB_ICON={'home','apps',
+'people','note','code','settings','sparkle'}local PROVIDERS={openrouter={name=
+'OpenRouter',url='https://openrouter.ai/api/v1',model='openrouter/free'},openai=
+{name='OpenAI',url='https://api.openai.com/v1'},anthropic={name='Anthropic',url=
+'https://api.anthropic.com/v1',model='claude-opus-5-5'},custom={name='Custom'}}
+local GUARDED={['claude-opus-5-5']=true,['claude-opus-5']=true,[
 'claude-sonnet-5-5']=true,['claude-fable-5-2']=true,['claude-fable-5-1']=true}
 local ROUNDS=6 local STATUS={[401]='The provider rejected the API key',[402]=
 'The provider account is out of credit',[403]=
@@ -31694,6 +31695,95 @@ _nv_charApply)end)if not ok then warn('EzcoFamily char: '..tostring(err))end end
 end function __DARKLUA_BUNDLE_MODULES.bn():typeof(__modImpl())local v=
 __DARKLUA_BUNDLE_MODULES.cache.bn if not v then v={c=__modImpl()}
 __DARKLUA_BUNDLE_MODULES.cache.bn=v end return v.c end end do local function
+__modImpl()return function(env)local _nvL=env._nvL local createInstance=env.
+createInstance local players=env.players local runService=env.runService local
+tween=env.tween local uis=env.userInputService local lp=players.LocalPlayer
+local piggyConn=nil local piggyTarget=nil local function stopPiggyback()if
+piggyConn then piggyConn:Disconnect()piggyConn=nil end piggyTarget=nil pcall(
+function()local char=lp and lp.Character local hum=char and char:
+FindFirstChildOfClass('Humanoid')if hum then hum.Sit=false end end)end
+local function togglePiggyback(target)if piggyTarget==target and piggyConn then
+stopPiggyback()if _nvL.notify then _nvL.notify('Piggyback','Stopped',2)end
+return end stopPiggyback()piggyTarget=target piggyConn=runService.Heartbeat:
+Connect(function()local myChar=lp and lp.Character local myRoot=myChar and
+myChar:FindFirstChild('HumanoidRootPart')local myHum=myChar and myChar:
+FindFirstChildOfClass('Humanoid')local tChar=target and target.Character local
+tRoot=tChar and(tChar:FindFirstChild('UpperTorso')or tChar:FindFirstChild(
+'Torso')or tChar:FindFirstChild('HumanoidRootPart'))if not(myRoot and myHum and
+tRoot and target.Parent)then stopPiggyback()return end myHum.Sit=true myRoot.
+AssemblyLinearVelocity=Vector3.zero myRoot.AssemblyAngularVelocity=Vector3.zero
+myRoot.CFrame=tRoot.CFrame*CFrame.new(0,0.4,1.35)end)if _nvL.notify then _nvL.
+notify('Piggyback','On '..target.DisplayName.."'s back",3)end end local sg=
+createInstance('ScreenGui',{Name='NV_TargetPopup',IgnoreGuiInset=true,
+ResetOnSpawn=false,DisplayOrder=90,ZIndexBehavior=Enum.ZIndexBehavior.Sibling})
+if _G._nv_stealthParent then _G._nv_stealthParent(sg)else sg.Parent=(typeof(
+gethui)=='function'and gethui())or game:GetService('CoreGui')end local card=
+createInstance('Frame',{Parent=sg,Name='TargetCard',AnchorPoint=Vector2.new(0.5,
+0.5),Position=UDim2.fromScale(0.5,0.5),Size=UDim2.fromOffset(300,296),
+BackgroundColor3=Color3.fromRGB(16,46,68),BackgroundTransparency=0.1,
+BorderSizePixel=0,Visible=false,Active=true,Draggable=true,ZIndex=10})
+createInstance('UICorner',{Parent=card,CornerRadius=UDim.new(0,18)})
+createInstance('UIStroke',{Parent=card,Color=Color3.fromRGB(96,172,214),
+Transparency=0.45,Thickness=1.5})local scale=createInstance('UIScale',{Parent=
+card,Scale=1})local avatar=createInstance('ImageLabel',{Parent=card,Position=
+UDim2.fromOffset(14,14),Size=UDim2.fromOffset(42,42),BackgroundColor3=Color3.
+fromRGB(12,28,44),BorderSizePixel=0,ZIndex=12})createInstance('UICorner',{Parent
+=avatar,CornerRadius=UDim.new(1,0)})local dispLbl=createInstance('TextLabel',{
+Parent=card,Position=UDim2.fromOffset(66,15),Size=UDim2.new(1,-108,0,20),
+BackgroundTransparency=1,Font=Enum.Font.GothamBold,TextSize=15,Text='Player',
+TextColor3=Color3.fromRGB(244,248,255),TextXAlignment=Enum.TextXAlignment.Left,
+TextTruncate=Enum.TextTruncate.AtEnd,ZIndex=12})local userLbl=createInstance(
+'TextLabel',{Parent=card,Position=UDim2.fromOffset(66,36),Size=UDim2.new(1,-108,
+0,16),BackgroundTransparency=1,Font=Enum.Font.GothamMedium,TextSize=12,Text=
+'@user',TextColor3=Color3.fromRGB(162,194,218),TextXAlignment=Enum.
+TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd,ZIndex=12})local
+closeBtn=createInstance('TextButton',{Parent=card,AnchorPoint=Vector2.new(1,0),
+Position=UDim2.new(1,-12,0,14),Size=UDim2.fromOffset(28,28),BackgroundColor3=
+Color3.fromRGB(22,58,84),BackgroundTransparency=0.25,BorderSizePixel=0,Font=Enum
+.Font.GothamBold,TextSize=15,Text='\u{d7}',TextColor3=Color3.fromRGB(225,238,252
+),AutoButtonColor=false,ZIndex=13})createInstance('UICorner',{Parent=closeBtn,
+CornerRadius=UDim.new(1,0)})closeBtn.Activated:Connect(function()card.Visible=
+false end)local currentTarget=nil local function runCmd(cmd)if not currentTarget
+then return end if type(_G._nv_execCmd)=='function'then pcall(_G._nv_execCmd,cmd
+..' '..currentTarget.Name,true)end end local ACTIONS={{'Headsit',function()
+runCmd('headsit')end},{'Piggyback',function()if currentTarget then
+togglePiggyback(currentTarget)end end},{'Teleport',function()runCmd('goto')end},
+{'Orbit',function()runCmd('orbit')end},{'Spectate',function()runCmd('spectate')
+end},{'Scare',function()runCmd('scare')end},{'Creep',function()runCmd('creep')
+end},{'Bang',function()runCmd('bang')end},{'Copy Avatar',function()if
+currentTarget and _G._nv_charSet then pcall(_G._nv_charSet,currentTarget.Name)
+end end},{'Stop All',function()stopPiggyback()if type(_G._nv_execCmd)==
+'function'then pcall(_G._nv_execCmd,'unheadsit',true)pcall(_G._nv_execCmd,
+'unorbit',true)pcall(_G._nv_execCmd,'unspectate',true)end end}}local cols,bw,bh,
+gap=2,130,36,8 for i,act in ACTIONS do local c,r=(i-1)%cols,math.floor((i-1)/
+cols)local btn=createInstance('TextButton',{Parent=card,Position=UDim2.
+fromOffset(16+c*(bw+gap),70+r*(bh+gap)),Size=UDim2.fromOffset(bw,bh),
+BackgroundColor3=act[1]=='Stop All'and Color3.fromRGB(165,45,62)or Color3.
+fromRGB(24,66,94),BackgroundTransparency=0.2,BorderSizePixel=0,Font=Enum.Font.
+GothamBold,TextSize=12,Text=act[1],TextColor3=Color3.fromRGB(244,248,255),
+AutoButtonColor=false,ZIndex=12})createInstance('UICorner',{Parent=btn,
+CornerRadius=UDim.new(0,10)})createInstance('UIStroke',{Parent=btn,Color=Color3.
+fromRGB(96,172,214),Transparency=0.72,Thickness=1})btn.Activated:Connect(act[2])
+end local function openFor(p)currentTarget=p avatar.Image=
+'rbxthumb://type=AvatarHeadShot&id='..tostring(p.UserId)..'&w=150&h=150'local
+synced=_G._nv_syncedIdentities and _G._nv_syncedIdentities[p.UserId]local dName=
+(type(synced)=='table'and synced.displayName~=''and synced.displayName)or p.
+DisplayName local uName=(type(synced)=='table'and synced.username~=''and synced.
+username)or p.Name dispLbl.Text=dName userLbl.Text='@'..uName scale.Scale=0.92
+card.Visible=true tween(scale,TweenInfo.new(0.16,Enum.EasingStyle.Quint,Enum.
+EasingDirection.Out),{Scale=1})end local lastPlr,clickCount,lastAt=nil,0,0 local
+mouse=lp and lp:GetMouse()uis.InputBegan:Connect(function(input,gp)if gp then
+return end if input.UserInputType~=Enum.UserInputType.MouseButton1 and input.
+UserInputType~=Enum.UserInputType.Touch then return end local hit=mouse and
+mouse.Target if not hit then return end local cur=hit local found=nil while cur
+and cur~=workspace do local p=players:GetPlayerFromCharacter(cur)if p then found
+=p break end cur=cur.Parent end if not found or found==lp then clickCount=0
+lastPlr=nil return end local now=os.clock()if lastPlr==found and(now-lastAt)<=
+0.65 then clickCount+=1 else lastPlr=found clickCount=1 end lastAt=now if
+clickCount>=3 then clickCount=0 openFor(found)end end)end end function
+__DARKLUA_BUNDLE_MODULES.bo():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.bo if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.bo=v end return v.c end end do local function
 __modImpl()return function(env)local C=env.C local _fab=env._fab local _fabIcon=
 env._fabIcon local _genv=env._genv local _isMobile=env._isMobile local _nvL=env.
 _nvL local _nv_createTabFrame=env._nv_createTabFrame local _nv_ensureTabBuilt=
@@ -31736,9 +31826,9 @@ true _nvL._savedTabIndex=_nvL.firstTab and _nvL.firstTab()or 1 if _G.
 _nv_setWrapVisible then _G._nv_setWrapVisible(true)end end stage(
 'Loading resources..')task.wait()pcall(function()if _G._nv_ls_fade then _G.
 _nv_ls_fade()end end)task.delay(0.75,function()_G._nv_homeReady=true end)end end
-function __DARKLUA_BUNDLE_MODULES.bo():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.bo if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.bo=v end return v.c end end end(function(...)
+function __DARKLUA_BUNDLE_MODULES.bp():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.bp if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.bp=v end return v.c end end end(function(...)
 local _nvShared=nil pcall(function()if type(getgenv)=='function'then _nvShared=
 getgenv()end end)if rawget(_G,'_nv_session')or(type(_nvShared)=='table'and
 rawget(_nvShared,'_nv_session'))then pcall(function()game:GetService(
@@ -33924,7 +34014,9 @@ end pcall(function()__DARKLUA_BUNDLE_MODULES.a8()({_nvL=_nvL})end)pcall(function
 __DARKLUA_BUNDLE_MODULES.bm()({_nvL=_nvL,createInstance=createInstance,tween=
 tween})end)()end do(function()return __DARKLUA_BUNDLE_MODULES.bn()({_nvAny=
 _nvAny,_nvL=_nvL,createInstance=createInstance,saveSettings=saveSettings})end)()
-end do __DARKLUA_BUNDLE_MODULES.bo()({C=C,_fab=_fab,_fabIcon=_fabIcon,_genv=
-_genv,_isMobile=_isMobile,_nvL=_nvL,_nv_createTabFrame=_nv_createTabFrame,
-_nv_ensureTabBuilt=_nv_ensureTabBuilt,contentFrames=contentFrames,createInstance
-=createInstance})end end)(...)
+end do __DARKLUA_BUNDLE_MODULES.bo()({_nvL=_nvL,createInstance=createInstance,
+players=players,runService=runService,tween=tween,userInputService=
+userInputService})end do __DARKLUA_BUNDLE_MODULES.bp()({C=C,_fab=_fab,_fabIcon=
+_fabIcon,_genv=_genv,_isMobile=_isMobile,_nvL=_nvL,_nv_createTabFrame=
+_nv_createTabFrame,_nv_ensureTabBuilt=_nv_ensureTabBuilt,contentFrames=
+contentFrames,createInstance=createInstance})end end)(...)
