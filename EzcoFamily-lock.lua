@@ -31698,90 +31698,176 @@ __DARKLUA_BUNDLE_MODULES.cache.bn=v end return v.c end end do local function
 __modImpl()return function(env)local _nvL=env._nvL local createInstance=env.
 createInstance local players=env.players local runService=env.runService local
 tween=env.tween local uis=env.userInputService local lp=players.LocalPlayer
-local piggyConn=nil local piggyTarget=nil local function stopPiggyback()if
-piggyConn then piggyConn:Disconnect()piggyConn=nil end piggyTarget=nil pcall(
-function()local char=lp and lp.Character local hum=char and char:
-FindFirstChildOfClass('Humanoid')if hum then hum.Sit=false end end)end
-local function togglePiggyback(target)if piggyTarget==target and piggyConn then
-stopPiggyback()if _nvL.notify then _nvL.notify('Piggyback','Stopped',2)end
-return end stopPiggyback()piggyTarget=target piggyConn=runService.Heartbeat:
-Connect(function()local myChar=lp and lp.Character local myRoot=myChar and
-myChar:FindFirstChild('HumanoidRootPart')local myHum=myChar and myChar:
-FindFirstChildOfClass('Humanoid')local tChar=target and target.Character local
-tRoot=tChar and(tChar:FindFirstChild('UpperTorso')or tChar:FindFirstChild(
-'Torso')or tChar:FindFirstChild('HumanoidRootPart'))if not(myRoot and myHum and
-tRoot and target.Parent)then stopPiggyback()return end myHum.Sit=true myRoot.
-AssemblyLinearVelocity=Vector3.zero myRoot.AssemblyAngularVelocity=Vector3.zero
-myRoot.CFrame=tRoot.CFrame*CFrame.new(0,0.4,1.35)end)if _nvL.notify then _nvL.
-notify('Piggyback','On '..target.DisplayName.."'s back",3)end end local sg=
-createInstance('ScreenGui',{Name='NV_TargetPopup',IgnoreGuiInset=true,
-ResetOnSpawn=false,DisplayOrder=90,ZIndexBehavior=Enum.ZIndexBehavior.Sibling})
-if _G._nv_stealthParent then _G._nv_stealthParent(sg)else sg.Parent=(typeof(
-gethui)=='function'and gethui())or game:GetService('CoreGui')end local card=
-createInstance('Frame',{Parent=sg,Name='TargetCard',AnchorPoint=Vector2.new(0.5,
-0.5),Position=UDim2.fromScale(0.5,0.5),Size=UDim2.fromOffset(300,296),
-BackgroundColor3=Color3.fromRGB(16,46,68),BackgroundTransparency=0.1,
-BorderSizePixel=0,Visible=false,Active=true,Draggable=true,ZIndex=10})
-createInstance('UICorner',{Parent=card,CornerRadius=UDim.new(0,18)})
-createInstance('UIStroke',{Parent=card,Color=Color3.fromRGB(96,172,214),
-Transparency=0.45,Thickness=1.5})local scale=createInstance('UIScale',{Parent=
-card,Scale=1})local avatar=createInstance('ImageLabel',{Parent=card,Position=
-UDim2.fromOffset(14,14),Size=UDim2.fromOffset(42,42),BackgroundColor3=Color3.
-fromRGB(12,28,44),BorderSizePixel=0,ZIndex=12})createInstance('UICorner',{Parent
-=avatar,CornerRadius=UDim.new(1,0)})local dispLbl=createInstance('TextLabel',{
-Parent=card,Position=UDim2.fromOffset(66,15),Size=UDim2.new(1,-108,0,20),
-BackgroundTransparency=1,Font=Enum.Font.GothamBold,TextSize=15,Text='Player',
-TextColor3=Color3.fromRGB(244,248,255),TextXAlignment=Enum.TextXAlignment.Left,
-TextTruncate=Enum.TextTruncate.AtEnd,ZIndex=12})local userLbl=createInstance(
-'TextLabel',{Parent=card,Position=UDim2.fromOffset(66,36),Size=UDim2.new(1,-108,
-0,16),BackgroundTransparency=1,Font=Enum.Font.GothamMedium,TextSize=12,Text=
-'@user',TextColor3=Color3.fromRGB(162,194,218),TextXAlignment=Enum.
+local activeConn=nil local activeTarget=nil local activeMode=nil local function
+stopActive()if activeConn then activeConn:Disconnect()activeConn=nil end
+activeTarget=nil activeMode=nil pcall(function()local char=lp and lp.Character
+local hum=char and char:FindFirstChildOfClass('Humanoid')if hum then hum.Sit=
+false hum.PlatformStand=false end end)end local function startOffsetLoop(target,
+mode,offsetFn,sit)if activeTarget==target and activeMode==mode and activeConn
+then stopActive()if _nvL.notify then _nvL.notify(mode,'Gestoppt',2)end return
+end stopActive()activeTarget=target activeMode=mode local t0=os.clock()
+activeConn=runService.Heartbeat:Connect(function()local myChar=lp and lp.
+Character local myRoot=myChar and myChar:FindFirstChild('HumanoidRootPart')local
+myHum=myChar and myChar:FindFirstChildOfClass('Humanoid')local tChar=target and
+target.Character local tRoot=tChar and(tChar:FindFirstChild('HumanoidRootPart')
+or tChar:FindFirstChild('UpperTorso')or tChar:FindFirstChild('Torso'))local
+tHead=tChar and tChar:FindFirstChild('Head')if not(myRoot and myHum and tRoot
+and target.Parent)then stopActive()return end if sit then myHum.Sit=true else
+myHum.PlatformStand=true end myRoot.AssemblyLinearVelocity=Vector3.zero myRoot.
+AssemblyAngularVelocity=Vector3.zero myRoot.CFrame=offsetFn(tRoot,tHead or tRoot
+,os.clock()-t0)end)if _nvL.notify then _nvL.notify(mode,'Aktiv auf '..target.
+DisplayName,3)end end local sg=createInstance('ScreenGui',{Name='NV_TargetPopup'
+,IgnoreGuiInset=true,ResetOnSpawn=false,DisplayOrder=90,ZIndexBehavior=Enum.
+ZIndexBehavior.Sibling})if _G._nv_stealthParent then _G._nv_stealthParent(sg)
+else sg.Parent=(typeof(gethui)=='function'and gethui())or game:GetService(
+'CoreGui')end local card=createInstance('Frame',{Parent=sg,Name='TargetCard',
+AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.fromScale(0.5,0.5),Size=UDim2.
+fromOffset(376,444),BackgroundColor3=Color3.fromRGB(22,23,28),
+BackgroundTransparency=0.06,BorderSizePixel=0,Visible=false,Active=true,
+Draggable=true,ZIndex=10})createInstance('UICorner',{Parent=card,CornerRadius=
+UDim.new(0,22)})createInstance('UIStroke',{Parent=card,Color=Color3.fromRGB(92,
+98,118),Transparency=0.55,Thickness=1})local scale=createInstance('UIScale',{
+Parent=card,Scale=1})local avatar=createInstance('ImageLabel',{Parent=card,
+Position=UDim2.fromOffset(18,16),Size=UDim2.fromOffset(48,48),BackgroundColor3=
+Color3.fromRGB(34,36,44),BorderSizePixel=0,ZIndex=12})createInstance('UICorner',
+{Parent=avatar,CornerRadius=UDim.new(1,0)})local dispLbl=createInstance(
+'TextLabel',{Parent=card,Position=UDim2.fromOffset(78,18),Size=UDim2.new(1,-124,
+0,22),BackgroundTransparency=1,Font=Enum.Font.GothamBold,TextSize=16,Text=
+'Player',TextColor3=Color3.fromRGB(245,246,250),TextXAlignment=Enum.
 TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd,ZIndex=12})local
-closeBtn=createInstance('TextButton',{Parent=card,AnchorPoint=Vector2.new(1,0),
-Position=UDim2.new(1,-12,0,14),Size=UDim2.fromOffset(28,28),BackgroundColor3=
-Color3.fromRGB(22,58,84),BackgroundTransparency=0.25,BorderSizePixel=0,Font=Enum
-.Font.GothamBold,TextSize=15,Text='\u{d7}',TextColor3=Color3.fromRGB(225,238,252
-),AutoButtonColor=false,ZIndex=13})createInstance('UICorner',{Parent=closeBtn,
-CornerRadius=UDim.new(1,0)})closeBtn.Activated:Connect(function()card.Visible=
-false end)local currentTarget=nil local function runCmd(cmd)if not currentTarget
-then return end if type(_G._nv_execCmd)=='function'then pcall(_G._nv_execCmd,cmd
-..' '..currentTarget.Name,true)end end local ACTIONS={{'Headsit',function()
-runCmd('headsit')end},{'Piggyback',function()if currentTarget then
-togglePiggyback(currentTarget)end end},{'Teleport',function()runCmd('goto')end},
-{'Orbit',function()runCmd('orbit')end},{'Spectate',function()runCmd('spectate')
-end},{'Scare',function()runCmd('scare')end},{'Creep',function()runCmd('creep')
-end},{'Bang',function()runCmd('bang')end},{'Copy Avatar',function()if
-currentTarget and _G._nv_charSet then pcall(_G._nv_charSet,currentTarget.Name)
-end end},{'Stop All',function()stopPiggyback()if type(_G._nv_execCmd)==
-'function'then pcall(_G._nv_execCmd,'unheadsit',true)pcall(_G._nv_execCmd,
-'unorbit',true)pcall(_G._nv_execCmd,'unspectate',true)end end}}local cols,bw,bh,
-gap=2,130,36,8 for i,act in ACTIONS do local c,r=(i-1)%cols,math.floor((i-1)/
-cols)local btn=createInstance('TextButton',{Parent=card,Position=UDim2.
-fromOffset(16+c*(bw+gap),70+r*(bh+gap)),Size=UDim2.fromOffset(bw,bh),
-BackgroundColor3=act[1]=='Stop All'and Color3.fromRGB(165,45,62)or Color3.
-fromRGB(24,66,94),BackgroundTransparency=0.2,BorderSizePixel=0,Font=Enum.Font.
-GothamBold,TextSize=12,Text=act[1],TextColor3=Color3.fromRGB(244,248,255),
-AutoButtonColor=false,ZIndex=12})createInstance('UICorner',{Parent=btn,
-CornerRadius=UDim.new(0,10)})createInstance('UIStroke',{Parent=btn,Color=Color3.
-fromRGB(96,172,214),Transparency=0.72,Thickness=1})btn.Activated:Connect(act[2])
-end local function openFor(p)currentTarget=p avatar.Image=
-'rbxthumb://type=AvatarHeadShot&id='..tostring(p.UserId)..'&w=150&h=150'local
-synced=_G._nv_syncedIdentities and _G._nv_syncedIdentities[p.UserId]local dName=
-(type(synced)=='table'and synced.displayName~=''and synced.displayName)or p.
-DisplayName local uName=(type(synced)=='table'and synced.username~=''and synced.
-username)or p.Name dispLbl.Text=dName userLbl.Text='@'..uName scale.Scale=0.92
-card.Visible=true tween(scale,TweenInfo.new(0.16,Enum.EasingStyle.Quint,Enum.
-EasingDirection.Out),{Scale=1})end local lastPlr,clickCount,lastAt=nil,0,0 local
-mouse=lp and lp:GetMouse()uis.InputBegan:Connect(function(input,gp)if gp then
-return end if input.UserInputType~=Enum.UserInputType.MouseButton1 and input.
-UserInputType~=Enum.UserInputType.Touch then return end local hit=mouse and
-mouse.Target if not hit then return end local cur=hit local found=nil while cur
-and cur~=workspace do local p=players:GetPlayerFromCharacter(cur)if p then found
-=p break end cur=cur.Parent end if not found or found==lp then clickCount=0
-lastPlr=nil return end local now=os.clock()if lastPlr==found and(now-lastAt)<=
-0.65 then clickCount+=1 else lastPlr=found clickCount=1 end lastAt=now if
-clickCount>=3 then clickCount=0 openFor(found)end end)end end function
-__DARKLUA_BUNDLE_MODULES.bo():typeof(__modImpl())local v=
+userLbl=createInstance('TextLabel',{Parent=card,Position=UDim2.fromOffset(78,41)
+,Size=UDim2.new(1,-124,0,16),BackgroundTransparency=1,Font=Enum.Font.
+GothamMedium,TextSize=13,Text='@user',TextColor3=Color3.fromRGB(152,158,174),
+TextXAlignment=Enum.TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd,
+ZIndex=12})local closeBtn=createInstance('TextButton',{Parent=card,AnchorPoint=
+Vector2.new(1,0),Position=UDim2.new(1,-14,0,16),Size=UDim2.fromOffset(30,30),
+BackgroundColor3=Color3.fromRGB(38,40,48),BackgroundTransparency=0.2,
+BorderSizePixel=0,Font=Enum.Font.GothamBold,TextSize=15,Text='\u{d7}',TextColor3
+=Color3.fromRGB(220,225,238),AutoButtonColor=false,ZIndex=13})createInstance(
+'UICorner',{Parent=closeBtn,CornerRadius=UDim.new(1,0)})closeBtn.Activated:
+Connect(function()card.Visible=false end)local currentTarget=nil local function
+runCmd(cmd)if not currentTarget then return end if type(_G._nv_execCmd)==
+'function'then pcall(_G._nv_execCmd,cmd..' '..currentTarget.Name,true)end end
+local function stopAll()stopActive()if type(_G._nv_execCmd)=='function'then
+pcall(_G._nv_execCmd,'unheadsit',true)pcall(_G._nv_execCmd,'unorbit',true)pcall(
+_G._nv_execCmd,'unspectate',true)pcall(_G._nv_execCmd,'unlookat',true)end end
+local QUICK={{'eye',function()runCmd('spectate')end},{'speaker',function()
+runCmd('chatmute')end},{'hanger',function()if currentTarget and _G._nv_charSet
+then pcall(_G._nv_charSet,currentTarget.Name)end end},{'locationtarget',function
+()runCmd('goto')end},{'toolbox',function()runCmd('inspect')end},{'person',
+function()runCmd('headsit')end},{'sparkle',function()runCmd('fling')end},{
+'camera',function()runCmd('lookat')end},{'dismiss',stopAll,true}}for i,q in
+QUICK do local b=createInstance('TextButton',{Parent=card,Position=UDim2.
+fromOffset(14+(i-1)*39,76),Size=UDim2.fromOffset(34,34),BackgroundColor3=q[3]and
+Color3.fromRGB(58,28,34)or Color3.fromRGB(38,40,48),BackgroundTransparency=0.15,
+BorderSizePixel=0,Text='',AutoButtonColor=false,ZIndex=12})createInstance(
+'UICorner',{Parent=b,CornerRadius=UDim.new(1,0)})createInstance('UIStroke',{
+Parent=b,Color=q[3]and Color3.fromRGB(220,90,100)or Color3.fromRGB(95,100,118),
+Transparency=0.5,Thickness=1})local ic=createInstance('ImageLabel',{Parent=b,
+AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.fromScale(0.5,0.5),Size=UDim2.
+fromOffset(16,16),BackgroundTransparency=1,ImageColor3=q[3]and Color3.fromRGB(
+245,110,120)or Color3.fromRGB(240,242,248),ScaleType=Enum.ScaleType.Fit,ZIndex=
+13})if _G._nv_lazyFluent then _G._nv_lazyFluent(ic,q[1])end b.Activated:Connect(
+q[2])end local segBar=createInstance('Frame',{Parent=card,Position=UDim2.
+fromOffset(16,122),Size=UDim2.new(1,-32,0,34),BackgroundColor3=Color3.fromRGB(32
+,34,40),BackgroundTransparency=0.15,BorderSizePixel=0,ZIndex=12})createInstance(
+'UICorner',{Parent=segBar,CornerRadius=UDim.new(1,0)})local TABS={'Couple',
+'Tragen','Troll','Extra'}local activeTab='Tragen'local tabBtns={}local gridFrame
+=createInstance('ScrollingFrame',{Parent=card,Position=UDim2.fromOffset(16,166),
+Size=UDim2.new(1,-32,1,-180),BackgroundTransparency=1,BorderSizePixel=0,
+ScrollBarThickness=2,CanvasSize=UDim2.new(),AutomaticCanvasSize=Enum.
+AutomaticSize.Y,ZIndex=12})local CATS={Couple={{'heart','Kuss',function()if
+currentTarget then startOffsetLoop(currentTarget,'Kuss',function(r)return r.
+CFrame*CFrame.new(0,0.1,-1.35)*CFrame.Angles(0,math.pi,0)end,false)end end},{
+'people','Umarmung',function()if currentTarget then startOffsetLoop(
+currentTarget,'Umarmung',function(r)return r.CFrame*CFrame.new(0,0,-1.1)*CFrame.
+Angles(0,math.pi,0)end,false)end end},{'sparkle','Schneller Kuss',function()if
+currentTarget then startOffsetLoop(currentTarget,'Schneller Kuss',function(r,_,t
+)return r.CFrame*CFrame.new(0,0.1,-1.2-math.abs(math.sin(t*8))*0.5)*CFrame.
+Angles(0,math.pi,0)end,false)end end},{'dance','Tanzen',function()runCmd(
+'copyemote')end},{'walk','Folgen',function()runCmd('walkto')end},{'eye',
+'Anschauen',function()runCmd('lookat')end}},Tragen={{'person','Huckepack',
+function()if currentTarget then startOffsetLoop(currentTarget,'Huckepack',
+function(r)return r.CFrame*CFrame.new(0,0.55,1.3)end,true)end end},{'run',
+'Huckepack 2',function()if currentTarget then startOffsetLoop(currentTarget,
+'Huckepack 2',function(r,_,t)return r.CFrame*CFrame.new(0,0.55+math.sin(t*6)*
+0.15,1.35)end,true)end end},{'toolbox','Rucksack',function()if currentTarget
+then startOffsetLoop(currentTarget,'Rucksack',function(r)return r.CFrame*CFrame.
+new(0,0.2,1.15)end,false)end end},{'handright','Tragen',function()if
+currentTarget then startOffsetLoop(currentTarget,'Tragen',function(r)return r.
+CFrame*CFrame.new(0,0.4,-1.35)*CFrame.Angles(0,math.pi,0)end,true)end end},{
+'arrowup','Hoch tragen',function()if currentTarget then startOffsetLoop(
+currentTarget,'Hoch tragen',function(r)return r.CFrame*CFrame.new(0,3.2,0)end,
+true)end end},{'person','Schultersitz',function()if currentTarget then
+startOffsetLoop(currentTarget,'Schultersitz',function(r,h)return h.CFrame*CFrame
+.new(0.8,0.5,0)end,true)end end}},Troll={{'crown','Auf Kopf',function()runCmd(
+'headsit')end},{'rotate','Kopfstand',function()if currentTarget then
+startOffsetLoop(currentTarget,'Kopfstand',function(_,h)return h.CFrame*CFrame.
+new(0,2.2,0)*CFrame.Angles(math.pi,0,0)end,false)end end},{'synccircle','Orbit',
+function()runCmd('orbit')end},{'rotateccw','Drehen',function()if currentTarget
+then startOffsetLoop(currentTarget,'Drehen',function(r,_,t)return r.CFrame*
+CFrame.Angles(0,t*10,0)*CFrame.new(0,0,2.5)end,false)end end},{'arrowdown',
+'Verkehrt herum',function()if currentTarget then startOffsetLoop(currentTarget,
+'Verkehrt herum',function(r)return r.CFrame*CFrame.new(0,0.5,-1.5)*CFrame.
+Angles(math.pi,0,0)end,false)end end},{'eyeoff','Blockansicht',function()if
+currentTarget then startOffsetLoop(currentTarget,'Blockansicht',function(_,h)
+return h.CFrame*CFrame.new(0,0,-1.8)*CFrame.Angles(0,math.pi,0)end,false)end end
+},{'flash','Kopfsto\u{df}',function()if currentTarget then startOffsetLoop(
+currentTarget,'Kopfsto\u{df}',function(_,h,t)return h.CFrame*CFrame.new(0,0,-1.2
+-math.abs(math.sin(t*12))*1.5)*CFrame.Angles(0,math.pi,0)end,false)end end},{
+'skull','Jumpscare',function()runCmd('scare')end},{'back','Hinter R\u{fc}cken',
+function()runCmd('creep')end},{'goto','Teleport',function()runCmd('goto')end},{
+'speed','Fling',function()runCmd('fling')end},{'stop','Stop All',stopAll}},Extra
+={{'flash','Bang',function()runCmd('bang')end},{'fire','Bang 2',function()
+runCmd('bang2')end},{'persontag','Who Is',function()runCmd('whois')end},{'copy',
+'Copy Name',function()runCmd('copyname')end},{'hanger','Copy Avatar',function()
+if currentTarget and _G._nv_charSet then pcall(_G._nv_charSet,currentTarget.Name
+)end end},{'stop','Stop All',stopAll}}}local function renderTab(tabName)
+activeTab=tabName for name,info in tabBtns do local on=name==tabName info.btn.
+BackgroundTransparency=on and 0.15 or 1 info.btn.TextColor3=on and Color3.new(1,
+1,1)or Color3.fromRGB(165,170,184)info.stroke.Transparency=on and 0.25 or 1 end
+for _,ch in gridFrame:GetChildren()do ch:Destroy()end local list=CATS[tabName]or
+{}local cols,bw,bh,gap=4,80,74,8 for i,item in list do local c,r=(i-1)%cols,math
+.floor((i-1)/cols)local tile=createInstance('TextButton',{Parent=gridFrame,
+Position=UDim2.fromOffset(c*(bw+gap),r*(bh+gap)),Size=UDim2.fromOffset(bw,bh),
+BackgroundColor3=Color3.fromRGB(36,38,46),BackgroundTransparency=0.15,
+BorderSizePixel=0,Text='',AutoButtonColor=false,ZIndex=13})createInstance(
+'UICorner',{Parent=tile,CornerRadius=UDim.new(0,14)})createInstance('UIStroke',{
+Parent=tile,Color=Color3.fromRGB(80,84,100),Transparency=0.72,Thickness=1})local
+ic=createInstance('ImageLabel',{Parent=tile,AnchorPoint=Vector2.new(0.5,0),
+Position=UDim2.new(0.5,0,0,14),Size=UDim2.fromOffset(22,22),
+BackgroundTransparency=1,ImageColor3=Color3.fromRGB(235,238,246),ScaleType=Enum.
+ScaleType.Fit,ZIndex=14})if _G._nv_lazyFluent then _G._nv_lazyFluent(ic,item[1])
+end local lbl=createInstance('TextLabel',{Parent=tile,Position=UDim2.fromOffset(
+4,44),Size=UDim2.new(1,-8,0,22),BackgroundTransparency=1,Font=Enum.Font.
+GothamMedium,TextSize=11,Text=item[2],TextColor3=Color3.fromRGB(220,224,234),
+TextTruncate=Enum.TextTruncate.AtEnd,ZIndex=14})tile.Activated:Connect(item[3])
+end end local tabW=1/#TABS for i,name in TABS do local b=createInstance(
+'TextButton',{Parent=segBar,Position=UDim2.fromScale((i-1)*tabW,0),Size=UDim2.
+fromScale(tabW,1),BackgroundColor3=Color3.fromRGB(54,58,70),
+BackgroundTransparency=1,BorderSizePixel=0,Font=Enum.Font.GothamBold,TextSize=12
+,Text=name,TextColor3=Color3.fromRGB(165,170,184),AutoButtonColor=false,ZIndex=
+13})createInstance('UICorner',{Parent=b,CornerRadius=UDim.new(1,0)})local st=
+createInstance('UIStroke',{Parent=b,Color=Color3.fromRGB(190,200,225),
+Transparency=1,Thickness=1})tabBtns[name]={btn=b,stroke=st}b.Activated:Connect(
+function()renderTab(name)end)end renderTab('Tragen')local function openFor(p)
+currentTarget=p avatar.Image='rbxthumb://type=AvatarHeadShot&id='..tostring(p.
+UserId)..'&w=150&h=150'local synced=_G._nv_syncedIdentities and _G.
+_nv_syncedIdentities[p.UserId]local dName=(type(synced)=='table'and synced.
+displayName~=''and synced.displayName)or p.DisplayName local uName=(type(synced)
+=='table'and synced.username~=''and synced.username)or p.Name dispLbl.Text=dName
+userLbl.Text='@'..uName scale.Scale=0.92 card.Visible=true tween(scale,TweenInfo
+.new(0.16,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{Scale=1})end local
+lastPlr,clickCount,lastAt=nil,0,0 local mouse=lp and lp:GetMouse()uis.InputBegan
+:Connect(function(input,gp)if gp then return end if input.UserInputType~=Enum.
+UserInputType.MouseButton1 and input.UserInputType~=Enum.UserInputType.Touch
+then return end local hit=mouse and mouse.Target if not hit then return end
+local cur=hit local found=nil while cur and cur~=workspace do local p=players:
+GetPlayerFromCharacter(cur)if p then found=p break end cur=cur.Parent end if not
+found or found==lp then clickCount=0 lastPlr=nil return end local now=os.clock()
+if lastPlr==found and(now-lastAt)<=0.65 then clickCount+=1 else lastPlr=found
+clickCount=1 end lastAt=now if clickCount>=3 then clickCount=0 openFor(found)end
+end)end end function __DARKLUA_BUNDLE_MODULES.bo():typeof(__modImpl())local v=
 __DARKLUA_BUNDLE_MODULES.cache.bo if not v then v={c=__modImpl()}
 __DARKLUA_BUNDLE_MODULES.cache.bo=v end return v.c end end do local function
 __modImpl()return function(env)local C=env.C local _fab=env._fab local _fabIcon=
