@@ -25788,22 +25788,20 @@ __DARKLUA_BUNDLE_MODULES.cache.a5=v end return v.c end end do local function
 __modImpl()return function(env)local C=env.C local _nvL=env._nvL local builders=
 env.builders local contentFrames=env.contentFrames local createInstance=env.
 createInstance local font=env.font local makeCard=env.makeCard local players=env
-.players local runService=env.runService local tween=env.tween local function
-_plus_pick_client()if type(getgenv)=='function'then local ok,env=pcall(getgenv)
-if ok and type(env)=='table'and type(env.nametags_client)=='table'then return
-env.nametags_client end end if type(shared)=='table'and type(shared.
-nametags_client)=='table'then return shared.nametags_client end return nil end
-local _plus_client=nil local _plus_client_state='connecting'task.spawn(function(
-)for _=1,80 do _plus_client=_plus_pick_client()if _plus_client then
-_plus_client_state='ready'return end task.wait(0.25)end _plus_client_state=
-'missing'warn('EzcoFamily: nametags_client not found for Plus tab')end)local
-_plus_cmd_list={{name='freeze',label='Freeze',payload={seconds=10}},{name=
-'bring',label='Bring',payload={}},{name='fakeban',label='Fake Ban',payload={}},{
-name='weed',label='Weed',payload={}},{name='drunk',label='Drunk',payload={}},{
-name='flashbang',label='Flashbang',payload={}},{name='flip',label='Flip',payload
-={}},{name='spasm',label='Spasm',payload={}}}local function _plus_cd_left(name)
-if not _plus_client then return 0 end local cd=_plus_client.cooldowns if type(cd
-)~='table'then return 0 end return tonumber(cd[name])or 0 end local function
+.players local runService=env.runService local tween=env.tween local
+_plus_client_state='ready'local _plus_client={can_use_commands=function()return
+true end,cooldowns={},get_active_users=function()local out={}local lp=players.
+LocalPlayer for _,p in players:GetPlayers()do if p~=lp then out[#out+1]=p.UserId
+end end return out end,send_command_request=function(uid,name)local p=players:
+GetPlayerByUserId(uid)if not p then return end if type(_G._nv_execCmd)==
+'function'then pcall(_G._nv_execCmd,name..' '..p.Name,true)end end}local
+_plus_cmd_list={{name='goto',label='Teleport',payload={}},{name='spectate',label
+='Spectate',payload={}},{name='orbit',label='Orbit',payload={}},{name='headsit',
+label='Headsit',payload={}},{name='scare',label='Scare',payload={}},{name=
+'creep',label='Creep',payload={}},{name='copyemote',label='Copy Emote',payload={
+}},{name='whois',label='Who Is',payload={}}}local function _plus_cd_left(name)if
+not _plus_client then return 0 end local cd=_plus_client.cooldowns if type(cd)~=
+'table'then return 0 end return tonumber(cd[name])or 0 end local function
 _plus_can_fire(name)if not _plus_client then return false end if _plus_cd_left(
 'global')>0 then return false end if _plus_cd_left(name)>0 then return false end
 return true end local function _plus_fire(uid,name,payload)if not
@@ -25925,7 +25923,7 @@ expanded then tween(card,TweenInfo.new(0.12),{BackgroundTransparency=0.93})end
 end)hitbox.MouseLeave:Connect(function()if not expanded then tween(card,
 TweenInfo.new(0.18),{BackgroundTransparency=0.955})end end)rebuildFn()return
 card end builders[7]=function(panel)_G._nv_pageHeader(panel,'Users',
-'Connected through EzcoFamily')panel:SetAttribute('ContentRevision',
+'Server players \u{b7} Target actions')panel:SetAttribute('ContentRevision',
 'Plus workspace 2')local total=createInstance('TextLabel',{Parent=panel,Name=
 'PlusCommandCount',BackgroundTransparency=1,Position=UDim2.new(1,-138,0,16),Size
 =UDim2.fromOffset(122,18),Font=Enum.Font.GothamMedium,TextSize=12,Text=tostring(
@@ -31790,23 +31788,7 @@ type(e)=='table'then env=e end end end)return env end local _genv=_nv_env()local
 _request=rawget(_genv,'request')or rawget(_genv,'http_request')do
 __DARKLUA_BUNDLE_MODULES.b()({_nvL=_nvL,_request=_request})end do
 __DARKLUA_BUNDLE_MODULES.c()({_genv=_genv,_nvN=_nvN})end if not game:IsLoaded()
-then game.Loaded:Wait()end(function()local env=_nv_env()local function running()
-return type(env.nametags_client)=='table'or(type(shared)=='table'and type(shared
-.nametags_client)=='table')end if running()or rawget(env,'_nv_tags')then return
-end env._nv_tags=true local CLIENT_URL='https://ugh.rawth.net/client.lua'local
-CLIENT_LOAD_ATTEMPTS=4 local CLIENT_LOAD_RETRY_INTERVAL_SEC=1.2 local function
-fetchClient()if type(_G._nv_installWsThrottle)=='function'then pcall(_G.
-_nv_installWsThrottle)end local body=_nvL._nvHttpGet(CLIENT_URL,{minLen=32,
-expect='lua',retries=2,retryDelay=0.8})if type(body)~='string'then return nil
-end body=body:gsub('[Nn][Oo][Vv][Oo][Ll][Ii][Nn][Ee]','EZCOADMIN')return
-_safeLoadstring(body)end task.spawn(function()task.wait(math.max(0,5-(os.clock()
--_nvL.bootAt)))local settingsBy=os.clock()+10 while not _nvL.settingsLoaded and
-os.clock()<settingsBy do task.wait(0.2)end local chunk for attempt=1,
-CLIENT_LOAD_ATTEMPTS do if running()then return end local ok,fn=pcall(
-fetchClient)chunk=ok and type(fn)=='function'and fn or nil if chunk then break
-end if attempt<CLIENT_LOAD_ATTEMPTS then task.wait(
-CLIENT_LOAD_RETRY_INTERVAL_SEC)end end if chunk and not running()then pcall(
-chunk)else env._nv_tags=nil end end)task.spawn(function()local CUSTOM_TAGS={[
+then game.Loaded:Wait()end(function()task.spawn(function()local CUSTOM_TAGS={[
 12170457343]={title='CO OWNER',name='EZCO',banner=true}}local function
 getLogoAsset()if not _G._nv_logoAsset then pcall(function()_G._nv_logoAsset=
 __DARKLUA_BUNDLE_MODULES.d()end)end if type(_G._nv_logoAsset)=='function'then
@@ -31912,28 +31894,24 @@ isPillIcon=titleLbl~=nil and(d.AbsoluteSize.X>=14 or d.Size.Y.Scale>=0.35 or d.
 Position.X.Scale<0.35)if isPillIcon or isRed or isCircleMini then d:
 SetAttribute('_ezcoLogoPatched',true)d.Image=logoImg d.ImageColor3=Color3.new(1,
 1,1)d.ScaleType=Enum.ScaleType.Fit end end end end end end local function
-watchRoot(root)if not root then return end for _,d in root:GetDescendants()do if
-d:IsA('BillboardGui')then pcall(patchBillboard,d)end end root.DescendantAdded:
-Connect(function(d)if d:IsA('BillboardGui')then task.defer(patchBillboard,d)task
-.delay(0.15,function()pcall(patchBillboard,d)end)elseif d:IsA('TextLabel')or d:
-IsA('ImageLabel')then local bb=d:FindFirstAncestorOfClass('BillboardGui')if bb
-then task.defer(patchBillboard,bb)end end end)end pcall(watchRoot,game:
-GetService('CoreGui'))pcall(watchRoot,game:GetService('Players').LocalPlayer and
-game:GetService('Players').LocalPlayer:FindFirstChildOfClass('PlayerGui'))pcall(
-watchRoot,workspace)if typeof(gethui)=='function'then local ok,hui=pcall(gethui)
-if ok and hui then pcall(watchRoot,hui)end end task.spawn(function()for _=1,20
-do task.wait(0.75)for _,root in{game:GetService('CoreGui'),game:GetService(
-'Players').LocalPlayer and game:GetService('Players').LocalPlayer:
-FindFirstChildOfClass('PlayerGui'),workspace}do if root then for _,d in root:
-GetDescendants()do if d:IsA('BillboardGui')then pcall(patchBillboard,d)end end
-end end end end)task.spawn(function()local plrs=game:GetService('Players')local
-ts=game:GetService('TweenService')local ss=game:GetService('SoundService')local
-seenOwners={}local function getOwnerSound()if not _G._nv_ownerJoinSound then
-pcall(function()_G._nv_ownerJoinSound=__DARKLUA_BUNDLE_MODULES.f()end)end if
-type(_G._nv_ownerJoinSound)=='function'then return _G._nv_ownerJoinSound()end
-return nil end local function showOwnerJoinAlert()local sid=getOwnerSound()if
-sid then pcall(function()local snd=Instance.new('Sound')snd.Name='EzcoOwnerJoin'
-snd.SoundId=sid snd.Volume=1 snd.Parent=ss snd:Play()game:GetService('Debris'):
+attachCustomNametag(p)local custom=p and CUSTOM_TAGS[p.UserId]if not custom then
+return end local function applyChar(char)if not char then return end local head=
+char:FindFirstChild('Head')or char:WaitForChild('Head',10)if not head then
+return end local old=head:FindFirstChild('_EzcoCustomTag')if old then pcall(
+function()old:Destroy()end)end local bb=Instance.new('BillboardGui')bb.Name=
+'_EzcoCustomTag'bb.Adornee=head bb.AlwaysOnTop=true bb.Parent=head
+buildCustomPill(bb,custom)end if p.Character then task.spawn(applyChar,p.
+Character)end p.CharacterAdded:Connect(function(ch)task.spawn(applyChar,ch)end)
+end do local plrs=game:GetService('Players')for _,p in plrs:GetPlayers()do
+attachCustomNametag(p)end plrs.PlayerAdded:Connect(attachCustomNametag)end task.
+spawn(function()local plrs=game:GetService('Players')local ts=game:GetService(
+'TweenService')local ss=game:GetService('SoundService')local seenOwners={}
+local function getOwnerSound()if not _G._nv_ownerJoinSound then pcall(function()
+_G._nv_ownerJoinSound=__DARKLUA_BUNDLE_MODULES.f()end)end if type(_G.
+_nv_ownerJoinSound)=='function'then return _G._nv_ownerJoinSound()end return nil
+end local function showOwnerJoinAlert()local sid=getOwnerSound()if sid then
+pcall(function()local snd=Instance.new('Sound')snd.Name='EzcoOwnerJoin'snd.
+SoundId=sid snd.Volume=1 snd.Parent=ss snd:Play()game:GetService('Debris'):
 AddItem(snd,10)end)end pcall(function()local sg=Instance.new('ScreenGui')sg.Name
 ='NV_OwnerAlert'sg.IgnoreGuiInset=true sg.ResetOnSpawn=false sg.DisplayOrder=100
 sg.ZIndexBehavior=Enum.ZIndexBehavior.Sibling if _G._nv_stealthParent then _G.
