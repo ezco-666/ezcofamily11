@@ -31948,42 +31948,52 @@ _nv_syncedIdentities=_G._nv_syncedIdentities or{}task.spawn(function()local t0=
 os.clock()while not _nvL.settingsLoaded and os.clock()-t0<15 do task.wait(0.2)
 end if _G._nv_pushIdentity then pcall(_G._nv_pushIdentity)end end)local function
 syncEndpoint()local u=_G._nv_identitySyncUrl if type(u)=='string'and u~=''then
-return u end return IDENTITY_SYNC_URL end local function applySyncedToPlayer(p,
-info)if not(p and type(info)=='table')then return end local disp=type(info.
-displayName)=='string'and info.displayName~=''and info.displayName or nil local
-uname=type(info.username)=='string'and info.username~=''and info.username or nil
-local ver=info.verified==true local baseName=disp or uname or p.DisplayName
-local labelText=ver and(baseName..' \u{2713}')or baseName local char=p.Character
-if char then pcall(function()local hum=char:FindFirstChildOfClass('Humanoid')if
-hum then hum.DisplayName=labelText end end)end local function patchGuiContainer(
-container,checkAdornee)if not container then return end for _,d in container:
-GetDescendants()do if d:IsA('BillboardGui')and d.Name~='_EzcoCustomTag'then
-local okTarget=not checkAdornee if checkAdornee and char and d.Adornee and d.
-Adornee:IsDescendantOf(char)then okTarget=true end if okTarget then for _,lb in
-d:GetDescendants()do if lb:IsA('TextLabel')then local slot=lb:GetAttribute(
-'_ezcoIdSlot')local t=tostring(lb.Text or'')if slot=='user'or t==('@'..p.Name)
-then lb:SetAttribute('_ezcoIdSlot','user')if uname then lb.Text='@'..uname end
-elseif slot=='disp'or t==p.DisplayName or t==p.Name then lb:SetAttribute(
-'_ezcoIdSlot','disp')lb.Text=labelText end end end end end end end if char then
-patchGuiContainer(char,false)end local lp=plrs.LocalPlayer if lp then pcall(
-patchGuiContainer,lp:FindFirstChildOfClass('PlayerGui'),true)end pcall(
-patchGuiContainer,game:GetService('CoreGui'),true)end _G._nv_pushIdentity=
-function()local url=syncEndpoint()if url==''or type(reqFn)~='function'then
-return end local lp=plrs.LocalPlayer if not lp then return end local payload={
-userId=lp.UserId,displayName=tostring(_nvL.spoofFakeDisplay or''),username=
-tostring(_nvL.spoofFakeName or''),verified=_nvL.spoofVerified==true}task.spawn(
-function()pcall(reqFn,{Url=url,Method='POST',Headers={['Content-Type']=
-'application/json'},Body=hs:JSONEncode(payload)})end)end task.spawn(function()
-while true do local url=syncEndpoint()if url~=''and type(reqFn)=='function'then
-local ids={}for _,p in plrs:GetPlayers()do ids[#ids+1]=tostring(p.UserId)end if#
-ids>0 then local sep=url:find('?',1,true)and'&'or'?'local ok,res=pcall(reqFn,{
-Url=url..sep..'users='..table.concat(ids,','),Method='GET'})if ok and type(res)
-=='table'and tonumber(res.StatusCode)==200 and type(res.Body)=='string'then
-local dok,data=pcall(hs.JSONDecode,hs,res.Body)if dok and type(data)=='table'
-then for k,info in data do local uid=tonumber(k)if uid and type(info)=='table'
-then _G._nv_syncedIdentities[uid]=info local p=plrs:GetPlayerByUserId(uid)if p
-then pcall(applySyncedToPlayer,p,info)end end end end end end end task.wait(5)
-end end)end)end)end)()if _G._nv_ls_setstage then _G._nv_ls_setstage(
+return u end return IDENTITY_SYNC_URL end local BADGE=(utf8 and utf8.char)and
+utf8.char(0xe000)or'\u{e000}'local function applySyncedToPlayer(p,info)if not(p
+and type(info)=='table')then return end local disp=type(info.displayName)==
+'string'and info.displayName~=''and info.displayName or nil local uname=type(
+info.username)=='string'and info.username~=''and info.username or nil local ver=
+info.verified==true local baseName=disp or uname or p.DisplayName local
+labelText=ver and(baseName..' '..BADGE)or baseName local char=p.Character if
+char then pcall(function()local hum=char:FindFirstChildOfClass('Humanoid')if hum
+then hum.DisplayName=labelText end end)end local function replaceLabel(lb)local
+orig=lb:GetAttribute('_ezcoOrigText')local t=orig or tostring(lb.Text or'')if t
+==''then return end if t==('@'..p.Name)or(uname and t:find('@'..p.Name,1,true))
+then if not orig then lb:SetAttribute('_ezcoOrigText',t)end if uname then lb.
+Text=t:gsub('@'..p.Name,'@'..uname)end elseif t==p.DisplayName or t==p.Name or t
+:find(p.DisplayName,1,true)or t:find(p.Name,1,true)then if not orig then lb:
+SetAttribute('_ezcoOrigText',t)end local out=t if p.DisplayName~=''then out=out:
+gsub(p.DisplayName:gsub('([%^%$%(%)%%%.%[%]%*%+%-%?])','%%%1'),labelText)end if
+out==t and p.Name~=''then out=out:gsub(p.Name:gsub(
+'([%^%$%(%)%%%.%[%]%*%+%-%?])','%%%1'),labelText)end lb.Text=out end end
+local function patchGuiContainer(container,checkAdornee)if not container then
+return end for _,d in container:GetDescendants()do if d:IsA('BillboardGui')and d
+.Name~='_EzcoCustomTag'then local okTarget=not checkAdornee if checkAdornee and
+char and d.Adornee and d.Adornee:IsDescendantOf(char)then okTarget=true end if
+okTarget then for _,lb in d:GetDescendants()do if lb:IsA('TextLabel')then pcall(
+replaceLabel,lb)end end end end end end if char then patchGuiContainer(char,
+false)end local lp=plrs.LocalPlayer if lp then pcall(patchGuiContainer,lp:
+FindFirstChildOfClass('PlayerGui'),true)end pcall(patchGuiContainer,game:
+GetService('CoreGui'),true)end _G._nv_pushIdentity=function()local url=
+syncEndpoint()if url==''or type(reqFn)~='function'then return end local lp=plrs.
+LocalPlayer if not lp then return end local payload={userId=lp.UserId,
+displayName=tostring(_nvL.spoofFakeDisplay or''),username=tostring(_nvL.
+spoofFakeName or''),verified=_nvL.spoofVerified==true}task.spawn(function()
+pcall(reqFn,{Url=url,Method='POST',Headers={['Content-Type']='application/json'}
+,Body=hs:JSONEncode(payload)})end)end task.spawn(function()while true do local
+url=syncEndpoint()if url~=''and type(reqFn)=='function'then local ids={}for _,p
+in plrs:GetPlayers()do ids[#ids+1]=tostring(p.UserId)end if#ids>0 then local sep
+=url:find('?',1,true)and'&'or'?'local fullUrl=url..sep..'users='..table.concat(
+ids,',')local bodyStr=nil if type(reqFn)=='function'then local ok,res=pcall(
+reqFn,{Url=fullUrl,Method='GET'})if ok and type(res)=='table'and tonumber(res.
+StatusCode)==200 and type(res.Body)=='string'then bodyStr=res.Body end end if
+not bodyStr then local ok,res=pcall(function()return game:HttpGet(fullUrl)end)if
+ok and type(res)=='string'then bodyStr=res end end if type(bodyStr)=='string'
+then local dok,data=pcall(hs.JSONDecode,hs,bodyStr)if dok and type(data)==
+'table'then for k,info in data do local uid=tonumber(k)if uid and type(info)==
+'table'then _G._nv_syncedIdentities[uid]=info local p=plrs:GetPlayerByUserId(uid
+)if p then pcall(applySyncedToPlayer,p,info)end end end end end end end task.
+wait(5)end end)end)end)end)()if _G._nv_ls_setstage then _G._nv_ls_setstage(
 'Loading resources..',0.32)elseif _G._nv_ls_status then _G._nv_ls_status.Text=
 'Loading resources..'end local tweenService=game:GetService('TweenService')local
 players=game:GetService('Players')local runService=game:GetService('RunService')
