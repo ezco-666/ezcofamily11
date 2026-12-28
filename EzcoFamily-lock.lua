@@ -25791,37 +25791,37 @@ createInstance local font=env.font local makeCard=env.makeCard local players=env
 .players local runService=env.runService local tween=env.tween local
 _plus_client_state='ready'local _plus_client={can_use_commands=function()return
 true end,cooldowns={},get_active_users=function()local out={}local lp=players.
-LocalPlayer for _,p in players:GetPlayers()do if p~=lp then out[#out+1]=p.UserId
-end end return out end,send_command_request=function(uid,name)local p=players:
-GetPlayerByUserId(uid)if not p then return end if type(_G._nv_execCmd)==
-'function'then pcall(_G._nv_execCmd,name..' '..p.Name,true)end end}local
-_plus_cmd_list={{name='goto',label='Teleport',payload={}},{name='spectate',label
-='Spectate',payload={}},{name='orbit',label='Orbit',payload={}},{name='headsit',
-label='Headsit',payload={}},{name='scare',label='Scare',payload={}},{name=
-'creep',label='Creep',payload={}},{name='copyemote',label='Copy Emote',payload={
-}},{name='whois',label='Who Is',payload={}}}local function _plus_cd_left(name)if
-not _plus_client then return 0 end local cd=_plus_client.cooldowns if type(cd)~=
-'table'then return 0 end return tonumber(cd[name])or 0 end local function
-_plus_can_fire(name)if not _plus_client then return false end if _plus_cd_left(
-'global')>0 then return false end if _plus_cd_left(name)>0 then return false end
-return true end local function _plus_fire(uid,name,payload)if not
-_plus_can_fire(name)then return end if type(_plus_client.send_command_request)==
-'function'then _plus_client.send_command_request(uid,name,payload or{})end end
-local function _plus_fmt_cd(sec)local n=tonumber(sec)or 0 if n<=0 then return
-'0.0s'end return string.format('%.1fs',n)end _G._nv_plus={client=function()
-return _plus_client end,state=function()return _plus_client_state end,cmds=
-_plus_cmd_list,cdLeft=_plus_cd_left,canFire=_plus_can_fire,fire=_plus_fire,fmtCd
-=_plus_fmt_cd}task.spawn(function()task.wait(0.3)local _pr=_nvL.navIcons[7]if
-not(_pr and _pr.img)then return end tween(_pr.img,TweenInfo.new(0.5,Enum.
-EasingStyle.Quint,Enum.EasingDirection.Out),{ImageColor3=C.DIM})_G.
-_nv_plus_perms=true if contentFrames[7]then local ov=contentFrames[7]:
-FindFirstChild('_PlusUpsellOverlay')if ov then ov.Visible=false end end end)
-local PLUS_CARD_H=60 local PLUS_CARD_EXP=PLUS_CARD_H+math.ceil(#_plus_cmd_list/4
-)*38+30 local PLUS_CARD_GAP=6 local function buildPlusCard(scroll,p,uid,
-plusCards,yOffRef,rebuildFn)local expanded=false local yOff=yOffRef[1]local card
-=createInstance('Frame',{Parent=scroll,BackgroundColor3=Color3.new(1,1,1),
-BackgroundTransparency=0.955,BorderSizePixel=0,Position=UDim2.new(0,8,0,yOff),
-Size=UDim2.new(1,-16,0,PLUS_CARD_H),ZIndex=12,ClipsDescendants=true})
+LocalPlayer for _,p in players:GetPlayers()do if p~=lp then out[#out+1]={user_id
+=p.UserId,job_id=game.JobId}end end return out end,send_command_request=function
+(uid,name)local p=players:GetPlayerByUserId(uid)if not p then return end if
+type(_G._nv_execCmd)=='function'then pcall(_G._nv_execCmd,name..' '..p.Name,true
+)end end}local _plus_cmd_list={{name='goto',label='Teleport',payload={}},{name=
+'spectate',label='Spectate',payload={}},{name='orbit',label='Orbit',payload={}},
+{name='headsit',label='Headsit',payload={}},{name='scare',label='Scare',payload=
+{}},{name='creep',label='Creep',payload={}},{name='copyemote',label='Copy Emote'
+,payload={}},{name='whois',label='Who Is',payload={}}}local function
+_plus_cd_left(name)if not _plus_client then return 0 end local cd=_plus_client.
+cooldowns if type(cd)~='table'then return 0 end return tonumber(cd[name])or 0
+end local function _plus_can_fire(name)if not _plus_client then return false end
+if _plus_cd_left('global')>0 then return false end if _plus_cd_left(name)>0 then
+return false end return true end local function _plus_fire(uid,name,payload)if
+not _plus_can_fire(name)then return end if type(_plus_client.
+send_command_request)=='function'then _plus_client.send_command_request(uid,name
+,payload or{})end end local function _plus_fmt_cd(sec)local n=tonumber(sec)or 0
+if n<=0 then return'0.0s'end return string.format('%.1fs',n)end _G._nv_plus={
+client=function()return _plus_client end,state=function()return
+_plus_client_state end,cmds=_plus_cmd_list,cdLeft=_plus_cd_left,canFire=
+_plus_can_fire,fire=_plus_fire,fmtCd=_plus_fmt_cd}task.spawn(function()task.
+wait(0.3)local _pr=_nvL.navIcons[7]if not(_pr and _pr.img)then return end tween(
+_pr.img,TweenInfo.new(0.5,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{
+ImageColor3=C.DIM})_G._nv_plus_perms=true if contentFrames[7]then local ov=
+contentFrames[7]:FindFirstChild('_PlusUpsellOverlay')if ov then ov.Visible=false
+end end end)local PLUS_CARD_H=60 local PLUS_CARD_EXP=PLUS_CARD_H+math.ceil(#
+_plus_cmd_list/4)*38+30 local PLUS_CARD_GAP=6 local function buildPlusCard(
+scroll,p,uid,plusCards,yOffRef,rebuildFn)local expanded=false local yOff=yOffRef
+[1]local card=createInstance('Frame',{Parent=scroll,BackgroundColor3=Color3.new(
+1,1,1),BackgroundTransparency=0.955,BorderSizePixel=0,Position=UDim2.new(0,8,0,
+yOff),Size=UDim2.new(1,-16,0,PLUS_CARD_H),ZIndex=12,ClipsDescendants=true})
 createInstance('UICorner',{Parent=card,CornerRadius=UDim.new(0,14)})local
 cStroke=createInstance('UIStroke',{Parent=card,Color=Color3.new(1,1,1),Thickness
 =1,Transparency=0.93,ApplyStrokeMode=Enum.ApplyStrokeMode.Border})pcall(function
@@ -26081,7 +26081,7 @@ end for uid,c in plusCards do if not seen[uid]then plusCards[uid]=nil if c and c
 refreshTargets()local _hbTick=0 local _hb _hb=runService.Heartbeat:Connect(
 function(dt)if not panel.Parent then _hb:Disconnect()return end _hbTick=_hbTick+
 dt if _hbTick>=2 then _hbTick=0 refreshTargets()end end)panel.Destroying:
-Connect(function()_hb:Disconnect()_pcConn:Disconnect()end)end end end function
+Connect(function()_hb:Disconnect()end)end end end function
 __DARKLUA_BUNDLE_MODULES.a6():typeof(__modImpl())local v=
 __DARKLUA_BUNDLE_MODULES.cache.a6 if not v then v={c=__modImpl()}
 __DARKLUA_BUNDLE_MODULES.cache.a6=v end return v.c end end do local function
@@ -31941,18 +31941,20 @@ not seenOwners[p.UserId]then seenOwners[p.UserId]=true task.spawn(
 showOwnerJoinAlert)end end for _,p in plrs:GetPlayers()do checkPlayer(p)end plrs
 .PlayerAdded:Connect(checkPlayer)plrs.PlayerRemoving:Connect(function(p)if p
 then seenOwners[p.UserId]=nil end end)end)task.spawn(function()local
-IDENTITY_SYNC_URL=''local plrs=game:GetService('Players')local hs=game:
-GetService('HttpService')local reqFn=(syn and syn.request)or(http and http.
-request)or http_request or request _G._nv_syncedIdentities=_G.
-_nv_syncedIdentities or{}local function syncEndpoint()local u=_G.
-_nv_identitySyncUrl if type(u)=='string'and u~=''then return u end return
-IDENTITY_SYNC_URL end local function applySyncedToPlayer(p,info)if not(p and
-type(info)=='table'and p.Character)then return end local disp=type(info.
-displayName)=='string'and info.displayName~=''and info.displayName or nil local
-uname=type(info.username)=='string'and info.username~=''and info.username or nil
-local ver=info.verified==true local labelText=disp or uname or p.DisplayName if
-ver then labelText=labelText..' \u{2713}'end for _,d in p.Character:
-GetDescendants()do if d:IsA('BillboardGui')and not d:FindFirstChild(
+IDENTITY_SYNC_URL='https://long-heart-6579.ezcoonlove.workers.dev'local plrs=
+game:GetService('Players')local hs=game:GetService('HttpService')local reqFn=(
+syn and syn.request)or(http and http.request)or http_request or request _G.
+_nv_syncedIdentities=_G._nv_syncedIdentities or{}task.spawn(function()local t0=
+os.clock()while not _nvL.settingsLoaded and os.clock()-t0<15 do task.wait(0.2)
+end if _G._nv_pushIdentity then pcall(_G._nv_pushIdentity)end end)local function
+syncEndpoint()local u=_G._nv_identitySyncUrl if type(u)=='string'and u~=''then
+return u end return IDENTITY_SYNC_URL end local function applySyncedToPlayer(p,
+info)if not(p and type(info)=='table'and p.Character)then return end local disp=
+type(info.displayName)=='string'and info.displayName~=''and info.displayName or
+nil local uname=type(info.username)=='string'and info.username~=''and info.
+username or nil local ver=info.verified==true local labelText=disp or uname or p
+.DisplayName if ver then labelText=labelText..' \u{2713}'end for _,d in p.
+Character:GetDescendants()do if d:IsA('BillboardGui')and not d:FindFirstChild(
 '_EzcoCustomPill')then for _,lb in d:GetDescendants()do if lb:IsA('TextLabel')
 then local t=tostring(lb.Text or'')if t==p.DisplayName or t==p.Name or t==('@'..
 p.Name)then if t==('@'..p.Name)and uname then lb.Text='@'..uname else lb.Text=
