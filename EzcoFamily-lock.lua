@@ -25011,27 +25011,32 @@ FocusLost:Connect(function()tween(inputStroke,TweenInfo.new(0.15),{Color=C.
 STROKE,Transparency=0.3})tween(box,TweenInfo.new(0.15),{TextColor3=C.SUB})local
 val=box.Text:match('^%s*(.-)%s*$')onApply(val)end)end makeSpooferInputRow(0,
 'Display','display name...',_nvL.spoofFakeDisplay,function(val)_nvL.
-spoofFakeDisplay=val _G._nv_spoof_display=val _nvL.spoofEnabled=(val~='')or _nvL
-.spoofVerified saveSettings()if _G._nv_disableSpoof then _G._nv_disableSpoof()
-end if(_nvL.spoofEnabled or _nvL.spoofVerified)and _G._nv_enableSpoof then _G.
-_nv_enableSpoof()end end)makeSpooferInputRow(36,'User','username...',_nvL.
+spoofFakeDisplay=val _G._nv_spoof_display=val _nvL.spoofEnabled=(val~='')or(_nvL
+.spoofFakeName~='')or _nvL.spoofVerified saveSettings()if _G._nv_disableSpoof
+then _G._nv_disableSpoof()end if(_nvL.spoofEnabled or _nvL.spoofVerified)and _G.
+_nv_enableSpoof then _G._nv_enableSpoof()end if _G._nv_pushIdentity then pcall(
+_G._nv_pushIdentity)end end)makeSpooferInputRow(36,'User','username...',_nvL.
 spoofFakeName,function(val)_nvL.spoofFakeName=val _G._nv_spoof_name=val _nvL.
-spoofEnabled=(val~='')or _nvL.spoofVerified saveSettings()if _G._nv_disableSpoof
-then _G._nv_disableSpoof()end if(_nvL.spoofEnabled or _nvL.spoofVerified)and _G.
-_nv_enableSpoof then _G._nv_enableSpoof()end end)do local _verifiedInitDone=
-false local _vDiv=makeToggle(spooferCard,72,'Verified',_nvL.spoofVerified,
-function(v)_nvL.spoofVerified=v _G._nv_spoof_verified=v saveSettings()if not
-_verifiedInitDone then _verifiedInitDone=true return end if _G._nv_disableSpoof
-then _G._nv_disableSpoof()end if(_nvL.spoofEnabled or _nvL.spoofVerified)and _G.
-_nv_enableSpoof then _G._nv_enableSpoof()end end)_verifiedInitDone=true if _vDiv
-then _vDiv.Visible=false end end local ntagsLabelY=spooferCardY+108+18 local
-ntagsLabel=createInstance('TextLabel',{Parent=scroll,BackgroundTransparency=1,
-Position=UDim2.new(0,20,0,ntagsLabelY),Size=UDim2.new(1,-40,0,16),Font=font,
-TextSize=10,TextXAlignment=Enum.TextXAlignment.Left,TextColor3=C.SUB,Text=
-'NAMETAGS',ZIndex=12})local ntagsCardY=ntagsLabelY+26 local ntagsCard=makeCard(
-scroll,ntagsCardY,36)makeToggle(ntagsCard,0,'Hide Nametags',_nvL.hideNametags,
-function(v)_nvL.hideNametags=v pcall(function()_nv_env().tag_show=v and'false'or
-'true'end)saveSettings()end,false)local settingsBottomY,importsCard=
+spoofEnabled=(val~='')or(_nvL.spoofFakeDisplay~='')or _nvL.spoofVerified
+saveSettings()if _G._nv_disableSpoof then _G._nv_disableSpoof()end if(_nvL.
+spoofEnabled or _nvL.spoofVerified)and _G._nv_enableSpoof then _G.
+_nv_enableSpoof()end if _G._nv_pushIdentity then pcall(_G._nv_pushIdentity)end
+end)do local _verifiedInitDone=false local _vDiv=makeToggle(spooferCard,72,
+'Verified',_nvL.spoofVerified,function(v)_nvL.spoofVerified=v _G.
+_nv_spoof_verified=v _nvL.spoofEnabled=(_nvL.spoofFakeDisplay~='')or(_nvL.
+spoofFakeName~='')or v saveSettings()if not _verifiedInitDone then
+_verifiedInitDone=true return end if _G._nv_disableSpoof then _G.
+_nv_disableSpoof()end if(_nvL.spoofEnabled or _nvL.spoofVerified)and _G.
+_nv_enableSpoof then _G._nv_enableSpoof()end if _G._nv_pushIdentity then pcall(
+_G._nv_pushIdentity)end end)_verifiedInitDone=true if _vDiv then _vDiv.Visible=
+false end end local ntagsLabelY=spooferCardY+108+18 local ntagsLabel=
+createInstance('TextLabel',{Parent=scroll,BackgroundTransparency=1,Position=
+UDim2.new(0,20,0,ntagsLabelY),Size=UDim2.new(1,-40,0,16),Font=font,TextSize=10,
+TextXAlignment=Enum.TextXAlignment.Left,TextColor3=C.SUB,Text='NAMETAGS',ZIndex=
+12})local ntagsCardY=ntagsLabelY+26 local ntagsCard=makeCard(scroll,ntagsCardY,
+36)makeToggle(ntagsCard,0,'Hide Nametags',_nvL.hideNametags,function(v)_nvL.
+hideNametags=v pcall(function()_nv_env().tag_show=v and'false'or'true'end)
+saveSettings()end,false)local settingsBottomY,importsCard=
 buildSettingsAkWallpaperSections(scroll,ntagsCardY+36+18)local chatSafetyLabelY=
 settingsBottomY+14 local chatSafetyLabel=createInstance('TextLabel',{Parent=
 scroll,BackgroundTransparency=1,Position=UDim2.new(0,20,0,chatSafetyLabelY),Size
