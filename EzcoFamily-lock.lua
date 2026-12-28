@@ -31808,27 +31808,26 @@ buildCustomPill(bb,custom)if bb:FindFirstChild('_EzcoCustomPill')then return end
 for _,ch in bb:GetChildren()do if ch:IsA('GuiObject')then ch.Visible=false end
 end bb.ChildAdded:Connect(function(ch)if ch.Name~='_EzcoCustomPill'and ch:IsA(
 'GuiObject')then ch.Visible=false end end)bb.MaxDistance=105 bb.Size=UDim2.
-fromOffset(152,46)bb.StudsOffset=Vector3.new(0,3.6,0)if not bb:GetAttribute(
-'_ezcoSizeLock')then bb:SetAttribute('_ezcoSizeLock',true)bb:
-GetPropertyChangedSignal('Size'):Connect(function()if bb.Size~=UDim2.fromOffset(
-152,46)then bb.Size=UDim2.fromOffset(152,46)end end)bb:GetPropertyChangedSignal(
-'MaxDistance'):Connect(function()if bb.MaxDistance~=105 then bb.MaxDistance=105
-end end)end local pill=Instance.new('Frame')pill.Name='_EzcoCustomPill'pill.
-AnchorPoint=Vector2.new(0.5,0.5)pill.Position=UDim2.fromScale(0.5,0.5)pill.Size=
-UDim2.fromScale(1,1)pill.BackgroundColor3=Color3.fromRGB(10,10,14)pill.
-BackgroundTransparency=0.1 pill.BorderSizePixel=0 pill.ClipsDescendants=true
-pill.ZIndex=20 pill.Parent=bb local pCorner=Instance.new('UICorner')pCorner.
-CornerRadius=UDim.new(1,0)pCorner.Parent=pill local pStroke=Instance.new(
-'UIStroke')pStroke.ApplyStrokeMode=Enum.ApplyStrokeMode.Border pStroke.Thickness
-=2 pStroke.Color=Color3.new(1,1,1)pStroke.Parent=pill local pGrad=Instance.new(
-'UIGradient')pGrad.Rotation=90 pGrad.Color=ColorSequence.new(Color3.fromRGB(220,
-220,230),Color3.fromRGB(205,58,66))pGrad.Parent=pStroke local asset,cols,rows,
-totalFrames,fw,fh,fps=getBannerAsset()if asset then local bImg=Instance.new(
-'ImageLabel')bImg.Name='_EzcoBanner'bImg.Size=UDim2.fromScale(1,1)bImg.
-BackgroundTransparency=1 bImg.Image=asset bImg.ImageRectSize=Vector2.new(fw,fh)
-bImg.ImageRectOffset=Vector2.new(0,0)bImg.ScaleType=Enum.ScaleType.Crop bImg.
-ZIndex=21 bImg.Parent=pill local bc=Instance.new('UICorner')bc.CornerRadius=UDim
-.new(1,0)bc.Parent=bImg local shade=Instance.new('Frame')shade.Size=UDim2.
+fromOffset(152,46)if not bb:GetAttribute('_ezcoSizeLock')then bb:SetAttribute(
+'_ezcoSizeLock',true)bb:GetPropertyChangedSignal('Size'):Connect(function()if bb
+.Size~=UDim2.fromOffset(152,46)then bb.Size=UDim2.fromOffset(152,46)end end)bb:
+GetPropertyChangedSignal('MaxDistance'):Connect(function()if bb.MaxDistance~=105
+then bb.MaxDistance=105 end end)end local pill=Instance.new('Frame')pill.Name=
+'_EzcoCustomPill'pill.AnchorPoint=Vector2.new(0.5,0.5)pill.Position=UDim2.
+fromScale(0.5,0.5)pill.Size=UDim2.fromScale(1,1)pill.BackgroundColor3=Color3.
+fromRGB(10,10,14)pill.BackgroundTransparency=0.1 pill.BorderSizePixel=0 pill.
+ClipsDescendants=true pill.ZIndex=20 pill.Parent=bb local pCorner=Instance.new(
+'UICorner')pCorner.CornerRadius=UDim.new(1,0)pCorner.Parent=pill local pStroke=
+Instance.new('UIStroke')pStroke.ApplyStrokeMode=Enum.ApplyStrokeMode.Border
+pStroke.Thickness=2 pStroke.Color=Color3.new(1,1,1)pStroke.Parent=pill local
+pGrad=Instance.new('UIGradient')pGrad.Rotation=90 pGrad.Color=ColorSequence.new(
+Color3.fromRGB(220,220,230),Color3.fromRGB(205,58,66))pGrad.Parent=pStroke local
+asset,cols,rows,totalFrames,fw,fh,fps=getBannerAsset()if asset then local bImg=
+Instance.new('ImageLabel')bImg.Name='_EzcoBanner'bImg.Size=UDim2.fromScale(1,1)
+bImg.BackgroundTransparency=1 bImg.Image=asset bImg.ImageRectSize=Vector2.new(fw
+,fh)bImg.ImageRectOffset=Vector2.new(0,0)bImg.ScaleType=Enum.ScaleType.Crop bImg
+.ZIndex=21 bImg.Parent=pill local bc=Instance.new('UICorner')bc.CornerRadius=
+UDim.new(1,0)bc.Parent=bImg local shade=Instance.new('Frame')shade.Size=UDim2.
 fromScale(1,1)shade.BackgroundColor3=Color3.new(0,0,0)shade.
 BackgroundTransparency=0.45 shade.BorderSizePixel=0 shade.ZIndex=22 shade.Parent
 =pill local sc=Instance.new('UICorner')sc.CornerRadius=UDim.new(1,0)sc.Parent=
