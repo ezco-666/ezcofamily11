@@ -31953,83 +31953,87 @@ info)if not(p and type(info)=='table'and p.Character)then return end local disp=
 type(info.displayName)=='string'and info.displayName~=''and info.displayName or
 nil local uname=type(info.username)=='string'and info.username~=''and info.
 username or nil local ver=info.verified==true local labelText=disp or uname or p
-.DisplayName if ver then labelText=labelText..' \u{2713}'end for _,d in p.
-Character:GetDescendants()do if d:IsA('BillboardGui')and not d:FindFirstChild(
-'_EzcoCustomPill')then for _,lb in d:GetDescendants()do if lb:IsA('TextLabel')
-then local t=tostring(lb.Text or'')if t==p.DisplayName or t==p.Name or t==('@'..
-p.Name)then if t==('@'..p.Name)and uname then lb.Text='@'..uname else lb.Text=
-labelText end end end end end end end _G._nv_pushIdentity=function()local url=
-syncEndpoint()if url==''or type(reqFn)~='function'then return end local lp=plrs.
-LocalPlayer if not lp then return end local payload={userId=lp.UserId,
-displayName=tostring(_nvL.spoofFakeDisplay or''),username=tostring(_nvL.
-spoofFakeName or''),verified=_nvL.spoofVerified==true}task.spawn(function()
-pcall(reqFn,{Url=url,Method='POST',Headers={['Content-Type']='application/json'}
-,Body=hs:JSONEncode(payload)})end)end task.spawn(function()while true do local
-url=syncEndpoint()if url~=''and type(reqFn)=='function'then local ids={}for _,p
-in plrs:GetPlayers()do ids[#ids+1]=tostring(p.UserId)end if#ids>0 then local sep
-=url:find('?',1,true)and'&'or'?'local ok,res=pcall(reqFn,{Url=url..sep..'users='
-..table.concat(ids,','),Method='GET'})if ok and type(res)=='table'and tonumber(
-res.StatusCode)==200 and type(res.Body)=='string'then local dok,data=pcall(hs.
-JSONDecode,hs,res.Body)if dok and type(data)=='table'then for k,info in data do
-local uid=tonumber(k)if uid and type(info)=='table'then _G._nv_syncedIdentities[
-uid]=info local p=plrs:GetPlayerByUserId(uid)if p then pcall(applySyncedToPlayer
-,p,info)end end end end end end end task.wait(5)end end)end)end)end)()if _G.
-_nv_ls_setstage then _G._nv_ls_setstage('Loading resources..',0.32)elseif _G.
-_nv_ls_status then _G._nv_ls_status.Text='Loading resources..'end local
-tweenService=game:GetService('TweenService')local players=game:GetService(
-'Players')local runService=game:GetService('RunService')local userInputService=
-game:GetService('UserInputService')_nvL.marketplaceService=game:GetService(
-'MarketplaceService')_nvL.lp=players.LocalPlayer if not _nvL.lp then pcall(
-function()_nvL.lp=players.LocalPlayerAdded:Wait()end)end do local refHolder
-local nilRef local function holder()if not refHolder then refHolder=
-createInstance('Part')end return refHolder end local function mintRef(inst)local
-ok,handle=pcall(function()local box=holder()box:SetAttribute('r',inst)return box
-:GetAttribute('r')end)if ok and typeof(handle)=='InstanceHandle'then return
-handle end return nil end _G._nv_setRepRoot=function(root,target)if not root or
-typeof(sethiddenproperty)~='function'then return false end if nilRef==nil then
-nilRef=false if typeof(gethiddenproperty)=='function'then local ok,value=pcall(
-gethiddenproperty,holder(),'PhysicsRepRootRef')if ok and typeof(value)==
-'InstanceHandle'then nilRef=value end end end if nilRef then local ref=nilRef if
-target then ref=mintRef(target)end if ref and pcall(sethiddenproperty,root,
-'PhysicsRepRootRef',ref)then return true end end return(pcall(sethiddenproperty,
-root,'PhysicsRepRootPart',target))end end function _nvL.getClientPingMs()local
-ok,ms=pcall(function()return math.floor(_nvL.lp:GetNetworkPing()*1000)end)if ok
-then return ms end ok,ms=pcall(function()return math.floor(game:GetService(
-'Stats').Network.ServerStatsItem['Data Ping']:GetValue())end)return ok and ms or
-0 end _nvL.gui=_nvL.lp:WaitForChild('PlayerGui')local mouse=_nvL.lp:GetMouse()
-local _isMobile=userInputService.TouchEnabled and not userInputService.
-KeyboardEnabled local C={PANEL=Color3.fromRGB(16,48,70),STROKE=Color3.fromRGB(78
-,138,178),ACCENT=Color3.fromRGB(78,126,236),TEXT=Color3.fromRGB(244,248,255),DIM
-=Color3.fromRGB(162,192,214),ACTION=Color3.fromRGB(60,92,214),DANGER=Color3.
-fromRGB(244,63,94),BG=Color3.fromRGB(12,34,52),CARD=Color3.fromRGB(22,62,90),
-ELEVATED=Color3.fromRGB(30,76,108),OVERLAY=Color3.fromRGB(9,24,38),SHINE=Color3.
-fromRGB(205,234,255),DIV=Color3.fromRGB(44,90,122),SUB=Color3.fromRGB(200,222,
-238),TIME=Color3.fromRGB(178,206,226),GLOW=Color3.fromRGB(96,185,255)}function
-_G._nv_addBlendedShine(parent,radius,zIndex)if not parent then return end local
-prior=parent:FindFirstChild('SurfaceShine')if prior then return prior end local
-rad=radius or 10 local wash=createInstance('Frame',{Name='SurfaceShine',Size=
-UDim2.fromScale(1,1),BackgroundColor3=C.SHINE,BackgroundTransparency=0.88,
-BorderSizePixel=0,ZIndex=zIndex or(parent.ZIndex+1),Active=false})pcall(function
-()wash.Interactable=false end)pcall(function()wash.Parent=parent end)pcall(
-function()createInstance('UICorner',{Parent=wash,CornerRadius=UDim.new(0,rad)})
-end)pcall(function()local washGrad=createInstance('UIGradient',{Rotation=90,
-Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,0.22),
-NumberSequenceKeypoint.new(0.42,0.58),NumberSequenceKeypoint.new(0.78,0.92),
-NumberSequenceKeypoint.new(1,1)}),Parent=wash})end)return wash end
-local function _nv_accentColorSequence()local hi=C.ACCENT or Color3.fromRGB(32,
-186,168)local lo=hi:Lerp(Color3.new(0,0,0),0.22)return ColorSequence.new({
-ColorSequenceKeypoint.new(0,hi),ColorSequenceKeypoint.new(1,lo)})end function _G
-._nv_addColorGradient(parent,radius,zIndex)if not parent then return end local
-prior=parent:FindFirstChild('ColorGradient')if prior then pcall(function()local
-g=prior:FindFirstChildOfClass('UIGradient')if g then g.Color=
-_nv_accentColorSequence()end end)return prior end local rad=radius or 10 local
-wash=createInstance('Frame',{Name='ColorGradient',Size=UDim2.fromScale(1,1),
-BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=1,BorderSizePixel=0,
+.DisplayName if ver then labelText=labelText..' \u{2713}'end pcall(function()
+local hum=p.Character:FindFirstChildOfClass('Humanoid')if hum then hum.
+DisplayName=labelText end end)for _,d in p.Character:GetDescendants()do if d:
+IsA('BillboardGui')and d.Name~='_EzcoCustomTag'then for _,lb in d:
+GetDescendants()do if lb:IsA('TextLabel')then local slot=lb:GetAttribute(
+'_ezcoIdSlot')local t=tostring(lb.Text or'')if slot=='user'or t==('@'..p.Name)
+then lb:SetAttribute('_ezcoIdSlot','user')if uname then lb.Text='@'..uname end
+elseif slot=='disp'or t==p.DisplayName or t==p.Name then lb:SetAttribute(
+'_ezcoIdSlot','disp')lb.Text=labelText end end end end end end _G.
+_nv_pushIdentity=function()local url=syncEndpoint()if url==''or type(reqFn)~=
+'function'then return end local lp=plrs.LocalPlayer if not lp then return end
+local payload={userId=lp.UserId,displayName=tostring(_nvL.spoofFakeDisplay or'')
+,username=tostring(_nvL.spoofFakeName or''),verified=_nvL.spoofVerified==true}
+task.spawn(function()pcall(reqFn,{Url=url,Method='POST',Headers={['Content-Type'
+]='application/json'},Body=hs:JSONEncode(payload)})end)end task.spawn(function()
+while true do local url=syncEndpoint()if url~=''and type(reqFn)=='function'then
+local ids={}for _,p in plrs:GetPlayers()do ids[#ids+1]=tostring(p.UserId)end if#
+ids>0 then local sep=url:find('?',1,true)and'&'or'?'local ok,res=pcall(reqFn,{
+Url=url..sep..'users='..table.concat(ids,','),Method='GET'})if ok and type(res)
+=='table'and tonumber(res.StatusCode)==200 and type(res.Body)=='string'then
+local dok,data=pcall(hs.JSONDecode,hs,res.Body)if dok and type(data)=='table'
+then for k,info in data do local uid=tonumber(k)if uid and type(info)=='table'
+then _G._nv_syncedIdentities[uid]=info local p=plrs:GetPlayerByUserId(uid)if p
+then pcall(applySyncedToPlayer,p,info)end end end end end end end task.wait(5)
+end end)end)end)end)()if _G._nv_ls_setstage then _G._nv_ls_setstage(
+'Loading resources..',0.32)elseif _G._nv_ls_status then _G._nv_ls_status.Text=
+'Loading resources..'end local tweenService=game:GetService('TweenService')local
+players=game:GetService('Players')local runService=game:GetService('RunService')
+local userInputService=game:GetService('UserInputService')_nvL.
+marketplaceService=game:GetService('MarketplaceService')_nvL.lp=players.
+LocalPlayer if not _nvL.lp then pcall(function()_nvL.lp=players.LocalPlayerAdded
+:Wait()end)end do local refHolder local nilRef local function holder()if not
+refHolder then refHolder=createInstance('Part')end return refHolder end
+local function mintRef(inst)local ok,handle=pcall(function()local box=holder()
+box:SetAttribute('r',inst)return box:GetAttribute('r')end)if ok and typeof(
+handle)=='InstanceHandle'then return handle end return nil end _G._nv_setRepRoot
+=function(root,target)if not root or typeof(sethiddenproperty)~='function'then
+return false end if nilRef==nil then nilRef=false if typeof(gethiddenproperty)==
+'function'then local ok,value=pcall(gethiddenproperty,holder(),
+'PhysicsRepRootRef')if ok and typeof(value)=='InstanceHandle'then nilRef=value
+end end end if nilRef then local ref=nilRef if target then ref=mintRef(target)
+end if ref and pcall(sethiddenproperty,root,'PhysicsRepRootRef',ref)then return
+true end end return(pcall(sethiddenproperty,root,'PhysicsRepRootPart',target))
+end end function _nvL.getClientPingMs()local ok,ms=pcall(function()return math.
+floor(_nvL.lp:GetNetworkPing()*1000)end)if ok then return ms end ok,ms=pcall(
+function()return math.floor(game:GetService('Stats').Network.ServerStatsItem[
+'Data Ping']:GetValue())end)return ok and ms or 0 end _nvL.gui=_nvL.lp:
+WaitForChild('PlayerGui')local mouse=_nvL.lp:GetMouse()local _isMobile=
+userInputService.TouchEnabled and not userInputService.KeyboardEnabled local C={
+PANEL=Color3.fromRGB(16,48,70),STROKE=Color3.fromRGB(78,138,178),ACCENT=Color3.
+fromRGB(78,126,236),TEXT=Color3.fromRGB(244,248,255),DIM=Color3.fromRGB(162,192,
+214),ACTION=Color3.fromRGB(60,92,214),DANGER=Color3.fromRGB(244,63,94),BG=Color3
+.fromRGB(12,34,52),CARD=Color3.fromRGB(22,62,90),ELEVATED=Color3.fromRGB(30,76,
+108),OVERLAY=Color3.fromRGB(9,24,38),SHINE=Color3.fromRGB(205,234,255),DIV=
+Color3.fromRGB(44,90,122),SUB=Color3.fromRGB(200,222,238),TIME=Color3.fromRGB(
+178,206,226),GLOW=Color3.fromRGB(96,185,255)}function _G._nv_addBlendedShine(
+parent,radius,zIndex)if not parent then return end local prior=parent:
+FindFirstChild('SurfaceShine')if prior then return prior end local rad=radius or
+10 local wash=createInstance('Frame',{Name='SurfaceShine',Size=UDim2.fromScale(1
+,1),BackgroundColor3=C.SHINE,BackgroundTransparency=0.88,BorderSizePixel=0,
 ZIndex=zIndex or(parent.ZIndex+1),Active=false})pcall(function()wash.
 Interactable=false end)pcall(function()wash.Parent=parent end)pcall(function()
 createInstance('UICorner',{Parent=wash,CornerRadius=UDim.new(0,rad)})end)pcall(
-function()local washGrad=createInstance('UIGradient',{Rotation=90,Offset=Vector2
-.new(0,0.5),Color=_nv_accentColorSequence(),Transparency=NumberSequence.new({
+function()local washGrad=createInstance('UIGradient',{Rotation=90,Transparency=
+NumberSequence.new({NumberSequenceKeypoint.new(0,0.22),NumberSequenceKeypoint.
+new(0.42,0.58),NumberSequenceKeypoint.new(0.78,0.92),NumberSequenceKeypoint.new(
+1,1)}),Parent=wash})end)return wash end local function _nv_accentColorSequence()
+local hi=C.ACCENT or Color3.fromRGB(32,186,168)local lo=hi:Lerp(Color3.new(0,0,0
+),0.22)return ColorSequence.new({ColorSequenceKeypoint.new(0,hi),
+ColorSequenceKeypoint.new(1,lo)})end function _G._nv_addColorGradient(parent,
+radius,zIndex)if not parent then return end local prior=parent:FindFirstChild(
+'ColorGradient')if prior then pcall(function()local g=prior:
+FindFirstChildOfClass('UIGradient')if g then g.Color=_nv_accentColorSequence()
+end end)return prior end local rad=radius or 10 local wash=createInstance(
+'Frame',{Name='ColorGradient',Size=UDim2.fromScale(1,1),BackgroundColor3=Color3.
+new(1,1,1),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=zIndex or(parent.
+ZIndex+1),Active=false})pcall(function()wash.Interactable=false end)pcall(
+function()wash.Parent=parent end)pcall(function()createInstance('UICorner',{
+Parent=wash,CornerRadius=UDim.new(0,rad)})end)pcall(function()local washGrad=
+createInstance('UIGradient',{Rotation=90,Offset=Vector2.new(0,0.5),Color=
+_nv_accentColorSequence(),Transparency=NumberSequence.new({
 NumberSequenceKeypoint.new(0,0.22),NumberSequenceKeypoint.new(0.42,0.58),
 NumberSequenceKeypoint.new(0.78,0.92),NumberSequenceKeypoint.new(1,1)}),Parent=
 wash})end)pcall(function()local bag=_G._nvColorGradients if type(bag)~='table'
