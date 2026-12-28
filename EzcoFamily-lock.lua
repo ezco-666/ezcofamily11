@@ -31962,39 +31962,70 @@ Wait()end pcall(function()sg:Destroy()end)end)end)end local function checkPlayer
 not seenOwners[p.UserId]then seenOwners[p.UserId]=true task.spawn(
 showOwnerJoinAlert)end end for _,p in plrs:GetPlayers()do checkPlayer(p)end plrs
 .PlayerAdded:Connect(checkPlayer)plrs.PlayerRemoving:Connect(function(p)if p
-then seenOwners[p.UserId]=nil end end)end)end)end)()if _G._nv_ls_setstage then
-_G._nv_ls_setstage('Loading resources..',0.32)elseif _G._nv_ls_status then _G.
-_nv_ls_status.Text='Loading resources..'end local tweenService=game:GetService(
-'TweenService')local players=game:GetService('Players')local runService=game:
-GetService('RunService')local userInputService=game:GetService(
-'UserInputService')_nvL.marketplaceService=game:GetService('MarketplaceService')
-_nvL.lp=players.LocalPlayer if not _nvL.lp then pcall(function()_nvL.lp=players.
-LocalPlayerAdded:Wait()end)end do local refHolder local nilRef local function
-holder()if not refHolder then refHolder=createInstance('Part')end return
-refHolder end local function mintRef(inst)local ok,handle=pcall(function()local
-box=holder()box:SetAttribute('r',inst)return box:GetAttribute('r')end)if ok and
-typeof(handle)=='InstanceHandle'then return handle end return nil end _G.
-_nv_setRepRoot=function(root,target)if not root or typeof(sethiddenproperty)~=
-'function'then return false end if nilRef==nil then nilRef=false if typeof(
-gethiddenproperty)=='function'then local ok,value=pcall(gethiddenproperty,
-holder(),'PhysicsRepRootRef')if ok and typeof(value)=='InstanceHandle'then
-nilRef=value end end end if nilRef then local ref=nilRef if target then ref=
-mintRef(target)end if ref and pcall(sethiddenproperty,root,'PhysicsRepRootRef',
-ref)then return true end end return(pcall(sethiddenproperty,root,
-'PhysicsRepRootPart',target))end end function _nvL.getClientPingMs()local ok,ms=
-pcall(function()return math.floor(_nvL.lp:GetNetworkPing()*1000)end)if ok then
-return ms end ok,ms=pcall(function()return math.floor(game:GetService('Stats').
-Network.ServerStatsItem['Data Ping']:GetValue())end)return ok and ms or 0 end
-_nvL.gui=_nvL.lp:WaitForChild('PlayerGui')local mouse=_nvL.lp:GetMouse()local
-_isMobile=userInputService.TouchEnabled and not userInputService.KeyboardEnabled
-local C={PANEL=Color3.fromRGB(16,48,70),STROKE=Color3.fromRGB(78,138,178),ACCENT
-=Color3.fromRGB(78,126,236),TEXT=Color3.fromRGB(244,248,255),DIM=Color3.fromRGB(
-162,192,214),ACTION=Color3.fromRGB(60,92,214),DANGER=Color3.fromRGB(244,63,94),
-BG=Color3.fromRGB(12,34,52),CARD=Color3.fromRGB(22,62,90),ELEVATED=Color3.
-fromRGB(30,76,108),OVERLAY=Color3.fromRGB(9,24,38),SHINE=Color3.fromRGB(205,234,
-255),DIV=Color3.fromRGB(44,90,122),SUB=Color3.fromRGB(200,222,238),TIME=Color3.
-fromRGB(178,206,226),GLOW=Color3.fromRGB(96,185,255)}function _G.
-_nv_addBlendedShine(parent,radius,zIndex)if not parent then return end local
+then seenOwners[p.UserId]=nil end end)end)task.spawn(function()local
+IDENTITY_SYNC_URL=''local plrs=game:GetService('Players')local hs=game:
+GetService('HttpService')local reqFn=(syn and syn.request)or(http and http.
+request)or http_request or request _G._nv_syncedIdentities=_G.
+_nv_syncedIdentities or{}local function syncEndpoint()local u=_G.
+_nv_identitySyncUrl if type(u)=='string'and u~=''then return u end return
+IDENTITY_SYNC_URL end local function applySyncedToPlayer(p,info)if not(p and
+type(info)=='table'and p.Character)then return end local disp=type(info.
+displayName)=='string'and info.displayName~=''and info.displayName or nil local
+uname=type(info.username)=='string'and info.username~=''and info.username or nil
+local ver=info.verified==true local labelText=disp or uname or p.DisplayName if
+ver then labelText=labelText..' \u{2713}'end for _,d in p.Character:
+GetDescendants()do if d:IsA('BillboardGui')and not d:FindFirstChild(
+'_EzcoCustomPill')then for _,lb in d:GetDescendants()do if lb:IsA('TextLabel')
+then local t=tostring(lb.Text or'')if t==p.DisplayName or t==p.Name or t==('@'..
+p.Name)then if t==('@'..p.Name)and uname then lb.Text='@'..uname else lb.Text=
+labelText end end end end end end end _G._nv_pushIdentity=function()local url=
+syncEndpoint()if url==''or type(reqFn)~='function'then return end local lp=plrs.
+LocalPlayer if not lp then return end local payload={userId=lp.UserId,
+displayName=tostring(_nvL.spoofFakeDisplay or''),username=tostring(_nvL.
+spoofFakeName or''),verified=_nvL.spoofVerified==true}task.spawn(function()
+pcall(reqFn,{Url=url,Method='POST',Headers={['Content-Type']='application/json'}
+,Body=hs:JSONEncode(payload)})end)end task.spawn(function()while true do local
+url=syncEndpoint()if url~=''and type(reqFn)=='function'then local ids={}for _,p
+in plrs:GetPlayers()do ids[#ids+1]=tostring(p.UserId)end if#ids>0 then local sep
+=url:find('?',1,true)and'&'or'?'local ok,res=pcall(reqFn,{Url=url..sep..'users='
+..table.concat(ids,','),Method='GET'})if ok and type(res)=='table'and tonumber(
+res.StatusCode)==200 and type(res.Body)=='string'then local dok,data=pcall(hs.
+JSONDecode,hs,res.Body)if dok and type(data)=='table'then for k,info in data do
+local uid=tonumber(k)if uid and type(info)=='table'then _G._nv_syncedIdentities[
+uid]=info local p=plrs:GetPlayerByUserId(uid)if p then pcall(applySyncedToPlayer
+,p,info)end end end end end end end task.wait(5)end end)end)end)end)()if _G.
+_nv_ls_setstage then _G._nv_ls_setstage('Loading resources..',0.32)elseif _G.
+_nv_ls_status then _G._nv_ls_status.Text='Loading resources..'end local
+tweenService=game:GetService('TweenService')local players=game:GetService(
+'Players')local runService=game:GetService('RunService')local userInputService=
+game:GetService('UserInputService')_nvL.marketplaceService=game:GetService(
+'MarketplaceService')_nvL.lp=players.LocalPlayer if not _nvL.lp then pcall(
+function()_nvL.lp=players.LocalPlayerAdded:Wait()end)end do local refHolder
+local nilRef local function holder()if not refHolder then refHolder=
+createInstance('Part')end return refHolder end local function mintRef(inst)local
+ok,handle=pcall(function()local box=holder()box:SetAttribute('r',inst)return box
+:GetAttribute('r')end)if ok and typeof(handle)=='InstanceHandle'then return
+handle end return nil end _G._nv_setRepRoot=function(root,target)if not root or
+typeof(sethiddenproperty)~='function'then return false end if nilRef==nil then
+nilRef=false if typeof(gethiddenproperty)=='function'then local ok,value=pcall(
+gethiddenproperty,holder(),'PhysicsRepRootRef')if ok and typeof(value)==
+'InstanceHandle'then nilRef=value end end end if nilRef then local ref=nilRef if
+target then ref=mintRef(target)end if ref and pcall(sethiddenproperty,root,
+'PhysicsRepRootRef',ref)then return true end end return(pcall(sethiddenproperty,
+root,'PhysicsRepRootPart',target))end end function _nvL.getClientPingMs()local
+ok,ms=pcall(function()return math.floor(_nvL.lp:GetNetworkPing()*1000)end)if ok
+then return ms end ok,ms=pcall(function()return math.floor(game:GetService(
+'Stats').Network.ServerStatsItem['Data Ping']:GetValue())end)return ok and ms or
+0 end _nvL.gui=_nvL.lp:WaitForChild('PlayerGui')local mouse=_nvL.lp:GetMouse()
+local _isMobile=userInputService.TouchEnabled and not userInputService.
+KeyboardEnabled local C={PANEL=Color3.fromRGB(16,48,70),STROKE=Color3.fromRGB(78
+,138,178),ACCENT=Color3.fromRGB(78,126,236),TEXT=Color3.fromRGB(244,248,255),DIM
+=Color3.fromRGB(162,192,214),ACTION=Color3.fromRGB(60,92,214),DANGER=Color3.
+fromRGB(244,63,94),BG=Color3.fromRGB(12,34,52),CARD=Color3.fromRGB(22,62,90),
+ELEVATED=Color3.fromRGB(30,76,108),OVERLAY=Color3.fromRGB(9,24,38),SHINE=Color3.
+fromRGB(205,234,255),DIV=Color3.fromRGB(44,90,122),SUB=Color3.fromRGB(200,222,
+238),TIME=Color3.fromRGB(178,206,226),GLOW=Color3.fromRGB(96,185,255)}function
+_G._nv_addBlendedShine(parent,radius,zIndex)if not parent then return end local
 prior=parent:FindFirstChild('SurfaceShine')if prior then return prior end local
 rad=radius or 10 local wash=createInstance('Frame',{Name='SurfaceShine',Size=
 UDim2.fromScale(1,1),BackgroundColor3=C.SHINE,BackgroundTransparency=0.88,
