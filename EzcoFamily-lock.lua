@@ -31808,90 +31808,92 @@ buildCustomPill(bb,custom)if bb:FindFirstChild('_EzcoCustomPill')then return end
 for _,ch in bb:GetChildren()do if ch:IsA('GuiObject')then ch.Visible=false end
 end bb.ChildAdded:Connect(function(ch)if ch.Name~='_EzcoCustomPill'and ch:IsA(
 'GuiObject')then ch.Visible=false end end)bb.MaxDistance=105 bb.Size=UDim2.
-fromOffset(152,46)bb.StudsOffset=Vector3.new(0,2.8,0)bb.StudsOffsetWorldSpace=
-Vector3.new(0,0,0)bb.ExtentsOffset=Vector3.new(0,0,0)if not bb:GetAttribute(
-'_ezcoSizeLock')then bb:SetAttribute('_ezcoSizeLock',true)bb:
-GetPropertyChangedSignal('Size'):Connect(function()if bb.Size~=UDim2.fromOffset(
-152,46)then bb.Size=UDim2.fromOffset(152,46)end end)bb:GetPropertyChangedSignal(
-'StudsOffset'):Connect(function()if bb.StudsOffset~=Vector3.new(0,2.8,0)then bb.
-StudsOffset=Vector3.new(0,2.8,0)end end)bb:GetPropertyChangedSignal(
-'MaxDistance'):Connect(function()if bb.MaxDistance~=105 then bb.MaxDistance=105
-end end)end local pill=Instance.new('Frame')pill.Name='_EzcoCustomPill'pill.
-AnchorPoint=Vector2.new(0.5,0.5)pill.Position=UDim2.fromScale(0.5,0.5)pill.Size=
-UDim2.fromScale(1,1)pill.BackgroundColor3=Color3.fromRGB(10,10,14)pill.
-BackgroundTransparency=0.1 pill.BorderSizePixel=0 pill.ClipsDescendants=true
-pill.ZIndex=20 pill.Parent=bb local pCorner=Instance.new('UICorner')pCorner.
-CornerRadius=UDim.new(1,0)pCorner.Parent=pill local pStroke=Instance.new(
-'UIStroke')pStroke.ApplyStrokeMode=Enum.ApplyStrokeMode.Border pStroke.Thickness
-=2 pStroke.Color=Color3.new(1,1,1)pStroke.Parent=pill local pGrad=Instance.new(
-'UIGradient')pGrad.Rotation=90 pGrad.Color=ColorSequence.new(Color3.fromRGB(220,
-220,230),Color3.fromRGB(205,58,66))pGrad.Parent=pStroke local asset,cols,rows,
-totalFrames,fw,fh,fps=getBannerAsset()if asset then local bImg=Instance.new(
-'ImageLabel')bImg.Name='_EzcoBanner'bImg.Size=UDim2.fromScale(1,1)bImg.
-BackgroundTransparency=1 bImg.Image=asset bImg.ImageRectSize=Vector2.new(fw,fh)
-bImg.ImageRectOffset=Vector2.new(0,0)bImg.ScaleType=Enum.ScaleType.Crop bImg.
-ZIndex=21 bImg.Parent=pill local bc=Instance.new('UICorner')bc.CornerRadius=UDim
-.new(1,0)bc.Parent=bImg local shade=Instance.new('Frame')shade.Size=UDim2.
-fromScale(1,1)shade.BackgroundColor3=Color3.new(0,0,0)shade.
-BackgroundTransparency=0.45 shade.BorderSizePixel=0 shade.ZIndex=22 shade.Parent
-=pill local sc=Instance.new('UICorner')sc.CornerRadius=UDim.new(1,0)sc.Parent=
-shade task.spawn(function()local f=0 local dt=1/(fps or 9)while bImg.Parent do f
-=(f+1)%totalFrames bImg.ImageRectOffset=Vector2.new((f%cols)*fw,math.floor(f/
-cols)*fh)task.wait(dt)end end)end local logoImg=getLogoAsset()local iconFrame=
-Instance.new('Frame')iconFrame.AnchorPoint=Vector2.new(0,0.5)iconFrame.Position=
-UDim2.fromScale(0.035,0.5)iconFrame.Size=UDim2.fromScale(0.22,0.76)iconFrame.
-BackgroundColor3=Color3.fromRGB(8,8,12)iconFrame.BackgroundTransparency=0.15
-iconFrame.BorderSizePixel=0 iconFrame.ClipsDescendants=true iconFrame.ZIndex=24
-iconFrame.Parent=pill local icAspect=Instance.new('UIAspectRatioConstraint')
-icAspect.AspectRatio=1 icAspect.Parent=iconFrame local icCorner=Instance.new(
-'UICorner')icCorner.CornerRadius=UDim.new(1,0)icCorner.Parent=iconFrame local
-icStroke=Instance.new('UIStroke')icStroke.Color=Color3.fromRGB(220,60,70)
-icStroke.Thickness=1.5 icStroke.Transparency=0.25 icStroke.Parent=iconFrame if
-logoImg then local icImg=Instance.new('ImageLabel')icImg.Size=UDim2.fromScale(
-0.86,0.86)icImg.AnchorPoint=Vector2.new(0.5,0.5)icImg.Position=UDim2.fromScale(
-0.5,0.5)icImg.BackgroundTransparency=1 icImg.Image=logoImg icImg.ScaleType=Enum.
-ScaleType.Fit icImg.ZIndex=25 icImg.Parent=iconFrame end local tLbl=Instance.
-new('TextLabel')tLbl.BackgroundTransparency=1 tLbl.Position=UDim2.fromScale(0.29
-,0.16)tLbl.Size=UDim2.fromScale(0.66,0.36)tLbl.Font=Enum.Font.GothamBlack tLbl.
-TextScaled=true tLbl.Text=custom.title tLbl.TextColor3=Color3.fromRGB(255,78,86)
-tLbl.TextXAlignment=Enum.TextXAlignment.Left tLbl.ZIndex=25 tLbl.Parent=pill
-local ts=Instance.new('UIStroke')ts.Thickness=1.5 ts.Color=Color3.new(0,0,0)ts.
-Transparency=0.25 ts.Parent=tLbl local nLbl=Instance.new('TextLabel')nLbl.
-BackgroundTransparency=1 nLbl.Position=UDim2.fromScale(0.29,0.54)nLbl.Size=UDim2
-.fromScale(0.66,0.28)nLbl.Font=Enum.Font.GothamBold nLbl.TextScaled=true nLbl.
-Text=custom.name nLbl.TextColor3=Color3.fromRGB(245,245,250)nLbl.TextXAlignment=
-Enum.TextXAlignment.Left nLbl.ZIndex=25 nLbl.Parent=pill local ns=Instance.new(
-'UIStroke')ns.Thickness=1.2 ns.Color=Color3.new(0,0,0)ns.Transparency=0.3 ns.
-Parent=nLbl end local activeCustomPills={}local function patchBillboard(bb)if
-not(bb and bb:IsA('BillboardGui'))then return end local plr=resolvePlayer(bb)
-local custom=plr and CUSTOM_TAGS[plr.UserId]or nil if custom then if bb:
-FindFirstChild('_EzcoCustomPill')then return end local isClientTag=false for _,d
-in bb:GetDescendants()do if d:IsA('TextLabel')then local up=tostring(d.Text or''
-):upper()if up:find('NOVOLINE',1,true)or up:find('EZCOADMIN',1,true)then
-isClientTag=true break end end end if not isClientTag then return end local
-existing=activeCustomPills[plr.UserId]if existing and existing.Parent and
-existing~=bb then bb.Enabled=false for _,ch in bb:GetChildren()do if ch:IsA(
-'GuiObject')then ch.Visible=false end end if not bb:GetAttribute('_ezcoHidden')
-then bb:SetAttribute('_ezcoHidden',true)bb:GetPropertyChangedSignal('Enabled'):
-Connect(function()if bb.Enabled then bb.Enabled=false end end)bb.ChildAdded:
-Connect(function(ch)if ch:IsA('GuiObject')then ch.Visible=false end end)end
-return end activeCustomPills[plr.UserId]=bb buildCustomPill(bb,custom)return end
-local titleLbl=nil for _,d in bb:GetDescendants()do if d:IsA('TextLabel')then
-local up=tostring(d.Text or''):upper()if up:find('NOVOLINE',1,true)or up:find(
-'EZCOADMIN',1,true)then titleLbl=d break end end end if titleLbl then local t=
-tostring(titleLbl.Text or'')titleLbl.Text=t:gsub(
-'[Nn][Oo][Vv][Oo][Ll][Ii][Nn][Ee]','EZCOADMIN')if not titleLbl:GetAttribute(
-'_ezcoPatched')then titleLbl:SetAttribute('_ezcoPatched',true)titleLbl:
-GetPropertyChangedSignal('Text'):Connect(function()local nt=tostring(titleLbl.
-Text or'')if nt:upper():find('NOVOLINE',1,true)then titleLbl.Text=nt:gsub(
-'[Nn][Oo][Vv][Oo][Ll][Ii][Nn][Ee]','EZCOADMIN')end end)end end local logoImg=
-getLogoAsset()if logoImg then for _,d in bb:GetDescendants()do if d:IsA(
-'ImageLabel')and d.Name~='_EzcoBanner'and not d:GetAttribute('_ezcoLogoPatched')
-then local img=tostring(d.Image or'')local nm=tostring(d.Name or''):lower()if
-not img:find('rbxthumb://',1,true)and not nm:find('verif')and not nm:find(
-'check')and not nm:find('badge')and not nm:find('spark')and not nm:find(
-'particle')and not nm:find('dot')then local isCircleMini=(not titleLbl)and d.
-Parent and d.Parent:FindFirstChildOfClass('UICorner')~=nil local isRed=d.
+fromOffset(152,46)bb.StudsOffset=Vector3.new(0,1.85,0)bb.StudsOffsetWorldSpace=
+Vector3.new(0,0,0)bb.ExtentsOffset=Vector3.new(0,0,0)bb.ExtentsOffsetWorldSpace=
+Vector3.new(0,0,0)if not bb:GetAttribute('_ezcoSizeLock')then bb:SetAttribute(
+'_ezcoSizeLock',true)bb:GetPropertyChangedSignal('Size'):Connect(function()if bb
+.Size~=UDim2.fromOffset(152,46)then bb.Size=UDim2.fromOffset(152,46)end end)bb:
+GetPropertyChangedSignal('StudsOffset'):Connect(function()if bb.StudsOffset~=
+Vector3.new(0,1.85,0)then bb.StudsOffset=Vector3.new(0,1.85,0)end end)bb:
+GetPropertyChangedSignal('StudsOffsetWorldSpace'):Connect(function()if bb.
+StudsOffsetWorldSpace~=Vector3.new(0,0,0)then bb.StudsOffsetWorldSpace=Vector3.
+new(0,0,0)end end)bb:GetPropertyChangedSignal('MaxDistance'):Connect(function()
+if bb.MaxDistance~=105 then bb.MaxDistance=105 end end)end local pill=Instance.
+new('Frame')pill.Name='_EzcoCustomPill'pill.AnchorPoint=Vector2.new(0.5,0.5)pill
+.Position=UDim2.fromScale(0.5,0.5)pill.Size=UDim2.fromScale(1,1)pill.
+BackgroundColor3=Color3.fromRGB(10,10,14)pill.BackgroundTransparency=0.1 pill.
+BorderSizePixel=0 pill.ClipsDescendants=true pill.ZIndex=20 pill.Parent=bb local
+pCorner=Instance.new('UICorner')pCorner.CornerRadius=UDim.new(1,0)pCorner.Parent
+=pill local pStroke=Instance.new('UIStroke')pStroke.ApplyStrokeMode=Enum.
+ApplyStrokeMode.Border pStroke.Thickness=2 pStroke.Color=Color3.new(1,1,1)
+pStroke.Parent=pill local pGrad=Instance.new('UIGradient')pGrad.Rotation=90
+pGrad.Color=ColorSequence.new(Color3.fromRGB(220,220,230),Color3.fromRGB(205,58,
+66))pGrad.Parent=pStroke local asset,cols,rows,totalFrames,fw,fh,fps=
+getBannerAsset()if asset then local bImg=Instance.new('ImageLabel')bImg.Name=
+'_EzcoBanner'bImg.Size=UDim2.fromScale(1,1)bImg.BackgroundTransparency=1 bImg.
+Image=asset bImg.ImageRectSize=Vector2.new(fw,fh)bImg.ImageRectOffset=Vector2.
+new(0,0)bImg.ScaleType=Enum.ScaleType.Crop bImg.ZIndex=21 bImg.Parent=pill local
+bc=Instance.new('UICorner')bc.CornerRadius=UDim.new(1,0)bc.Parent=bImg local
+shade=Instance.new('Frame')shade.Size=UDim2.fromScale(1,1)shade.BackgroundColor3
+=Color3.new(0,0,0)shade.BackgroundTransparency=0.45 shade.BorderSizePixel=0
+shade.ZIndex=22 shade.Parent=pill local sc=Instance.new('UICorner')sc.
+CornerRadius=UDim.new(1,0)sc.Parent=shade task.spawn(function()local f=0 local
+dt=1/(fps or 9)while bImg.Parent do f=(f+1)%totalFrames bImg.ImageRectOffset=
+Vector2.new((f%cols)*fw,math.floor(f/cols)*fh)task.wait(dt)end end)end local
+logoImg=getLogoAsset()local iconFrame=Instance.new('Frame')iconFrame.AnchorPoint
+=Vector2.new(0,0.5)iconFrame.Position=UDim2.fromScale(0.035,0.5)iconFrame.Size=
+UDim2.fromScale(0.22,0.76)iconFrame.BackgroundColor3=Color3.fromRGB(8,8,12)
+iconFrame.BackgroundTransparency=0.15 iconFrame.BorderSizePixel=0 iconFrame.
+ClipsDescendants=true iconFrame.ZIndex=24 iconFrame.Parent=pill local icAspect=
+Instance.new('UIAspectRatioConstraint')icAspect.AspectRatio=1 icAspect.Parent=
+iconFrame local icCorner=Instance.new('UICorner')icCorner.CornerRadius=UDim.new(
+1,0)icCorner.Parent=iconFrame local icStroke=Instance.new('UIStroke')icStroke.
+Color=Color3.fromRGB(220,60,70)icStroke.Thickness=1.5 icStroke.Transparency=0.25
+icStroke.Parent=iconFrame if logoImg then local icImg=Instance.new('ImageLabel')
+icImg.Size=UDim2.fromScale(0.86,0.86)icImg.AnchorPoint=Vector2.new(0.5,0.5)icImg
+.Position=UDim2.fromScale(0.5,0.5)icImg.BackgroundTransparency=1 icImg.Image=
+logoImg icImg.ScaleType=Enum.ScaleType.Fit icImg.ZIndex=25 icImg.Parent=
+iconFrame end local tLbl=Instance.new('TextLabel')tLbl.BackgroundTransparency=1
+tLbl.Position=UDim2.fromScale(0.29,0.16)tLbl.Size=UDim2.fromScale(0.66,0.36)tLbl
+.Font=Enum.Font.GothamBlack tLbl.TextScaled=true tLbl.Text=custom.title tLbl.
+TextColor3=Color3.fromRGB(255,78,86)tLbl.TextXAlignment=Enum.TextXAlignment.Left
+tLbl.ZIndex=25 tLbl.Parent=pill local ts=Instance.new('UIStroke')ts.Thickness=
+1.5 ts.Color=Color3.new(0,0,0)ts.Transparency=0.25 ts.Parent=tLbl local nLbl=
+Instance.new('TextLabel')nLbl.BackgroundTransparency=1 nLbl.Position=UDim2.
+fromScale(0.29,0.54)nLbl.Size=UDim2.fromScale(0.66,0.28)nLbl.Font=Enum.Font.
+GothamBold nLbl.TextScaled=true nLbl.Text=custom.name nLbl.TextColor3=Color3.
+fromRGB(245,245,250)nLbl.TextXAlignment=Enum.TextXAlignment.Left nLbl.ZIndex=25
+nLbl.Parent=pill local ns=Instance.new('UIStroke')ns.Thickness=1.2 ns.Color=
+Color3.new(0,0,0)ns.Transparency=0.3 ns.Parent=nLbl end local activeCustomPills=
+{}local function patchBillboard(bb)if not(bb and bb:IsA('BillboardGui'))then
+return end local plr=resolvePlayer(bb)local custom=plr and CUSTOM_TAGS[plr.
+UserId]or nil if custom then if bb:FindFirstChild('_EzcoCustomPill')then return
+end local isClientTag=false for _,d in bb:GetDescendants()do if d:IsA(
+'TextLabel')then local up=tostring(d.Text or''):upper()if up:find('NOVOLINE',1,
+true)or up:find('EZCOADMIN',1,true)then isClientTag=true break end end end if
+not isClientTag then return end local existing=activeCustomPills[plr.UserId]if
+existing and existing.Parent and existing~=bb then bb.Enabled=false for _,ch in
+bb:GetChildren()do if ch:IsA('GuiObject')then ch.Visible=false end end if not bb
+:GetAttribute('_ezcoHidden')then bb:SetAttribute('_ezcoHidden',true)bb:
+GetPropertyChangedSignal('Enabled'):Connect(function()if bb.Enabled then bb.
+Enabled=false end end)bb.ChildAdded:Connect(function(ch)if ch:IsA('GuiObject')
+then ch.Visible=false end end)end return end activeCustomPills[plr.UserId]=bb
+buildCustomPill(bb,custom)return end local titleLbl=nil for _,d in bb:
+GetDescendants()do if d:IsA('TextLabel')then local up=tostring(d.Text or''):
+upper()if up:find('NOVOLINE',1,true)or up:find('EZCOADMIN',1,true)then titleLbl=
+d break end end end if titleLbl then local t=tostring(titleLbl.Text or'')
+titleLbl.Text=t:gsub('[Nn][Oo][Vv][Oo][Ll][Ii][Nn][Ee]','EZCOADMIN')if not
+titleLbl:GetAttribute('_ezcoPatched')then titleLbl:SetAttribute('_ezcoPatched',
+true)titleLbl:GetPropertyChangedSignal('Text'):Connect(function()local nt=
+tostring(titleLbl.Text or'')if nt:upper():find('NOVOLINE',1,true)then titleLbl.
+Text=nt:gsub('[Nn][Oo][Vv][Oo][Ll][Ii][Nn][Ee]','EZCOADMIN')end end)end end
+local logoImg=getLogoAsset()if logoImg then for _,d in bb:GetDescendants()do if
+d:IsA('ImageLabel')and d.Name~='_EzcoBanner'and not d:GetAttribute(
+'_ezcoLogoPatched')then local img=tostring(d.Image or'')local nm=tostring(d.Name
+or''):lower()if not img:find('rbxthumb://',1,true)and not nm:find('verif')and
+not nm:find('check')and not nm:find('badge')and not nm:find('spark')and not nm:
+find('particle')and not nm:find('dot')then local isCircleMini=(not titleLbl)and
+d.Parent and d.Parent:FindFirstChildOfClass('UICorner')~=nil local isRed=d.
 ImageColor3.R>0.55 and d.ImageColor3.G<0.4 and d.ImageColor3.B<0.45 local
 isPillIcon=titleLbl~=nil and(d.AbsoluteSize.X>=14 or d.Size.Y.Scale>=0.35 or d.
 Position.X.Scale<0.35)if isPillIcon or isRed or isCircleMini then d:
